@@ -1,16 +1,16 @@
 # FindUrDr — Automated Project Progress Log
 
-> **Last Updated:** 2026-12-16 14:38 IST  
+> **Last Updated:** 2026-12-16 15:08 IST  
 > **Maintenance Rule:** Automatically update counts and task lists in this file after every response.
 
 ## Progress Counter
-- **Completed (`[x]`):** **58**
+- **Completed (`[x]`):** **59**
 - **Remaining / Next (`[ ]`):** **3**
-- **Completion:** **95.1%** (58 / 61 tracked items; live on `https://findurdr.vercel.app`, Supabase IPv4 Transaction Pooler `aws-1-eu-west-1:6543` connected with `1,245` Kota doctors, Gemini `2.5-flash` triage live, exportable GitHub Rulesets ready)
+- **Completion:** **95.2%** (59 / 62 tracked items; full `/ponytail:ponytail-audit` security/compliance/lean fixes + CI fixture fixes verified across `vitest` 52/52, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors, pushed on `fix/ci-sqlite-fixture`)
 
 ---
 
-## Completed Tasks (58)
+## Completed Tasks (59)
 
 ### Plugins & Skills Setup
 1. [x] Installed Claude Code plugins (`typescript-lsp`, `pyright-lsp`, `security-guidance`, `pr-review-toolkit`, `commit-commands`) via `claude plugin install`
@@ -83,6 +83,7 @@
 56. [x] **Gemini `2.5-flash` 2-Stage Decision Migration (`clinical-triage.ts`, `llm-doctor-verifier.ts`, `llm_extract.py`, `google_matcher.py`):** Replaced retired `gemini-2.0-flash`/`gemini-2.5-pro` calls with verified `gemini-2.5-flash` + `gemini-3-flash-preview` fallback across Stage 1 clinical triage and Stage 2 grounded doctor-fit evaluation; fixed missing `import os` in `collector/enrich/llm_extract.py` (`pyright` 0 errors).
 57. [x] **Kota Production Vercel Prep & MNC GitHub Workflow (`dakshxndrm/findurdr`):** Added `outputFileTracingIncludes` in `next.config.ts`, `vercel.json` (`maxDuration: 45`), serverless `pg.Pool` sizing + `getHealthSummary()` in `supabase-db.ts`, `GET /api/health`, `VERCEL=1` guard on `/api/collect`, `.github/workflows/ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and `docs/GIT_AND_DEPLOY_WORKFLOW.md`; cleaned `.gitignore` and pushed `main` (Production) + `develop` (Staging) (`vitest` 50/50, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors).
 58. [x] **Live Vercel Production Deployment, Vercel/Supabase MCP Setup & GitHub Rulesets (`https://findurdr.vercel.app`):** Updated `vercel` CLI to `69.2.0`, installed global `vercel-labs/agent-skills`, configured `supabase` MCP (`agy` + `.mcp.json`), upgraded Next.js to patched `15.3.9` (`CVE-2025-66478`), linked & deployed `findurdr` via Vercel MCP (`prj_ySKkkrgzcm9qpmJbOPST1m8Cpi2D`, `team_XNdDmQrmp2EYOENCGfZejvXn`), switched Vercel `SUPABASE_DATABASE_URL` to verified IPv4 Transaction Pooler (`aws-1-eu-west-1.pooler.supabase.com:6543`), verified live `/api/health` (`200`, `1,245` Kota doctors) & `/api/recommend` (`200`, Gemini `2.5-flash` live), and added import-ready GitHub rulesets (`.github/rulesets/protect-main.json`, `.github/rulesets/protect-develop.json`).
+59. [x] **Full Repo `/ponytail-audit` Hardening & CI Fix (`fix/ci-sqlite-fixture`):** Added `collector/tests/conftest.py` + `OptOutRegistry.createdAt` SQLite default (`collector/db_init.py`) so CI pytest runs pass from scratch (48/48 clean simulation + local); enforced registered phone verification on `/api/doctor-portal/appointments` and `claimDoctorProfileInSupabase`, failed closed in `auth-server.ts` when prod secrets are unset, shared `validateHealthDocumentUpload` (`POST` & `PATCH`) with `nosniff`/`sandbox` headers and no `?doctorToken=` query fallback, removed `GOOGLE_ONLY` / clinic DB inserts from `search-web-fallback.ts`, rate-limited OTP endpoints + unified malformed JSON `400` (`rate-limit.ts`, deleting `feedback-rate-limit.ts`), and verified `vitest` 52/52, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors.
 
 ---
 

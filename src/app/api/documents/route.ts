@@ -1,23 +1,10 @@
 import { NextResponse } from "next/server";
 import { verifyFirebaseRequest } from "@/lib/auth-server";
 import { addHealthDocumentToAppointment } from "@/lib/appointments-db";
-import { isGoogleDriveConfigured } from "@/lib/document-storage";
-
-const MAX_BYTES = 4 * 1024 * 1024; // 4 MB cap
-const ALLOWED_MIME_PREFIXES = [
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "text/plain",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-];
-
-function isAllowedMime(mime: string): boolean {
-  const normalized = mime.toLowerCase().split(";")[0].trim();
-  return ALLOWED_MIME_PREFIXES.includes(normalized);
-}
+import {
+  isGoogleDriveConfigured,
+  validateHealthDocumentUpload,
+} from "@/lib/document-storage";
 
 export async function POST(req: Request) {
   const patient = await verifyFirebaseRequest(req);
@@ -39,22 +26,13 @@ export async function POST(req: Request) {
     if (!appointmentId) {
       return NextResponse.json({ error: "appointmentId is required." }, { status: 400 });
     }
-    if (!(file instanceof File) || file.size === 0) {
+    if (!(file instanceof File)) {
       return NextResponse.json({ error: "Please select a health file to upload." }, { status: 400 });
     }
-    if (file.size > MAX_BYTES) {
-      return NextResponse.json(
-        { error: "File exceeds the 4 MB upload limit." },
-        { status: 400 }
-      );
-    }
-
     const mimeType = file.type || "application/octet-stream";
-    if (!isAllowedMime(mimeType)) {
-      return NextResponse.json(
-        { error: "Supported formats: PDF, JPG, PNG, WEBP, DOC/DOCX, or TXT." },
-        { status: 400 }
-      );
+    const fileError = validateHealthDocumentUpload(mimeType, file.size);
+    if (fileError) {
+      return NextResponse.json({ error: fileError }, { status: 400 });
     }
 
     const bytes = Buffer.from(await file.arrayBuffer());

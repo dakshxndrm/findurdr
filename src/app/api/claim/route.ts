@@ -1,27 +1,31 @@
 import { NextResponse } from "next/server";
 import { signDoctorPortalToken } from "@/lib/auth-server";
 import { issueOtpChallenge, normalizeIndianPhone, verifyOtpChallenge } from "@/lib/otp";
+import { checkOtpIpRateLimit, getClientIp, parseJsonBody } from "@/lib/rate-limit";
 import { claimDoctorProfileInSupabase } from "@/lib/supabase-db";
 
 export async function POST(req: Request) {
+  const parsed = await parseJsonBody<{
+    action: "send_otp" | "verify_and_claim";
+    fullName?: string;
+    nmcRegNo?: string;
+    imaNumber?: string;
+    phone?: string;
+    otp?: string;
+    city?: string;
+    locality?: string;
+    address?: string;
+    primarySpecialty?: string;
+    qualifications?: string;
+    consultationFee?: string;
+    opdTimings?: string;
+    websiteUrl?: string;
+    bio?: string;
+  }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
   try {
-    const body = (await req.json()) as {
-      action: "send_otp" | "verify_and_claim";
-      fullName?: string;
-      nmcRegNo?: string;
-      imaNumber?: string;
-      phone?: string;
-      otp?: string;
-      city?: string;
-      locality?: string;
-      address?: string;
-      primarySpecialty?: string;
-      qualifications?: string;
-      consultationFee?: string;
-      opdTimings?: string;
-      websiteUrl?: string;
-      bio?: string;
-    };
 
     const nmcRegNo = (body.imaNumber || body.nmcRegNo || "").trim().toUpperCase();
     const phone = normalizeIndianPhone(body.phone || "");
@@ -33,6 +37,12 @@ export async function POST(req: Request) {
     }
 
     if (body.action === "send_otp") {
+      if (!checkOtpIpRateLimit(getClientIp(req))) {
+        return NextResponse.json(
+          { error: "Too many OTP requests. Please wait a minute and try again." },
+          { status: 429 }
+        );
+      }
       const issued = await issueOtpChallenge({ purpose: "claim", nmcRegNo, phone });
       if (!issued.ok) {
         return NextResponse.json({ error: issued.error }, { status: issued.status });
@@ -80,11 +90,19 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: res.error }, { status: res.status });
     }
 
-    const doctorToken = signDoctorPortalToken({
-      doctorId: res.doctorId,
-      nmcRegNo,
-      fullName: body.fullName?.trim() || nmcRegNo,
-    });
+    let doctorToken: string;
+    try {
+      doctorToken = signDoctorPortalToken({
+        doctorId: res.doctorId,
+        nmcRegNo,
+        fullName: body.fullName?.trim() || nmcRegNo,
+      });
+    } catch {
+      return NextResponse.json(
+        { error: "Doctor portal session secret is not configured in production." },
+        { status: 503 }
+      );
+    }
 
     return NextResponse.json({
       ok: true,

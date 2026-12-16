@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { runClinicalTriage, type TriageInput, type RankingCategory } from "@/lib/clinical-triage";
 import { verifyAndRankDoctorsWithLlm } from "@/lib/llm-doctor-verifier";
+import { parseJsonBody } from "@/lib/rate-limit";
 import { rankDoctorsByCategory } from "@/lib/ranking";
 import { queryCandidateDoctorsForRecommend } from "@/lib/supabase-db";
 import { resolveSpecialtyKey } from "@/lib/taxonomy";
@@ -9,10 +10,11 @@ const PUBLIC_DISCLAIMER =
   "Information is compiled from public sources and may be incomplete or outdated. This is not medical advice or a guarantee of quality. Please verify details with the clinic.";
 
 export async function POST(req: Request) {
+  const parsed = await parseJsonBody<Partial<TriageInput> & { sortBy?: RankingCategory }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
   try {
-    const body = (await req.json()) as Partial<TriageInput> & {
-      sortBy?: RankingCategory;
-    };
 
     const city = (body.city || "Kota").trim();
     const input: TriageInput = {

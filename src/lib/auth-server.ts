@@ -13,13 +13,22 @@ export interface DoctorPortalTokenPayload {
   exp: number;
 }
 
-function getSigningSecret(): string {
-  return (
-    process.env.DOCTOR_SESSION_SECRET ||
-    process.env.ADMIN_REVIEW_PASSWORD ||
-    process.env.SUPABASE_DATABASE_URL ||
-    "findurdr-local-doctor-session-key"
-  );
+let devEphemeralSecret: string | null = null;
+
+function getSigningSecret(): string | null {
+  const configured =
+    process.env.DOCTOR_SESSION_SECRET?.trim() ||
+    process.env.ADMIN_REVIEW_PASSWORD?.trim();
+  if (configured) return configured;
+
+  // Never fall back to DB credentials or a public hardcoded literal in production.
+  if (process.env.NODE_ENV === "production") {
+    return null;
+  }
+  if (!devEphemeralSecret) {
+    devEphemeralSecret = crypto.randomBytes(32).toString("hex");
+  }
+  return devEphemeralSecret;
 }
 
 /**
@@ -64,25 +73,30 @@ export async function verifyFirebaseRequest(req: Request): Promise<Authenticated
 }
 
 export function signDoctorPortalToken(payload: Omit<DoctorPortalTokenPayload, "exp">): string {
+  const secret = getSigningSecret();
+  if (!secret) {
+    throw new Error("DOCTOR_SESSION_SECRET is not configured for production.");
+  }
   const body: DoctorPortalTokenPayload = {
     ...payload,
     exp: Date.now() + 1000 * 60 * 60 * 12, // 12 hours
   };
   const encoded = Buffer.from(JSON.stringify(body), "utf8").toString("base64url");
   const sig = crypto
-    .createHmac("sha256", getSigningSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
   return `${encoded}.${sig}`;
 }
 
 export function verifyDoctorPortalToken(token: string | null | undefined): DoctorPortalTokenPayload | null {
-  if (!token || !token.includes(".")) return null;
+  const secret = getSigningSecret();
+  if (!secret || !token || !token.includes(".")) return null;
   const [encoded, sig] = token.split(".");
   if (!encoded || !sig) return null;
 
   const expected = crypto
-    .createHmac("sha256", getSigningSecret())
+    .createHmac("sha256", secret)
     .update(encoded)
     .digest("base64url");
 

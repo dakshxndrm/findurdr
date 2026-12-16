@@ -22,6 +22,34 @@ interface GoogleServiceAccount {
   token_uri?: string;
 }
 
+export const MAX_HEALTH_DOCUMENT_BYTES = 4 * 1024 * 1024; // 4 MB cap
+const ALLOWED_DOCUMENT_MIMES = new Set([
+  "application/pdf",
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "text/plain",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+]);
+
+export function validateHealthDocumentUpload(
+  mimeType: string,
+  sizeBytes: number
+): string | null {
+  if (sizeBytes <= 0) {
+    return "Please select a health file to upload.";
+  }
+  if (sizeBytes > MAX_HEALTH_DOCUMENT_BYTES) {
+    return "File exceeds the 4 MB upload limit.";
+  }
+  const normalized = (mimeType || "").toLowerCase().split(";")[0].trim();
+  if (!ALLOWED_DOCUMENT_MIMES.has(normalized)) {
+    return "Supported formats: PDF, JPG, PNG, WEBP, DOC/DOCX, or TXT.";
+  }
+  return null;
+}
+
 export function isGoogleDriveConfigured(): boolean {
   return Boolean(process.env.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON?.trim());
 }

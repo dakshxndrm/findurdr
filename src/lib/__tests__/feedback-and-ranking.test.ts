@@ -12,13 +12,13 @@ vi.mock("pg", () => ({
 }));
 
 import { POST as feedbackPost } from "@/app/api/feedback/route";
-import { resetFeedbackRateLimitForTests } from "@/lib/feedback-rate-limit";
+import { resetRateLimitersForTests } from "@/lib/rate-limit";
 import { queryDoctorByIdOrSlug } from "@/lib/supabase-db";
 
 describe("Phase 6 Patient Feedback & Anti-Abuse (v2 Section 9)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    resetFeedbackRateLimitForTests();
+    resetRateLimitersForTests();
     process.env.SUPABASE_DATABASE_URL = "postgresql://postgres:pass@localhost:5432/postgres";
   });
 

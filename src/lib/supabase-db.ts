@@ -518,6 +518,25 @@ export async function getAvailableSpecialtiesInCity(city: string): Promise<strin
   return Array.from(new Set(rows.map((r) => getSpecialtyLabel(r.primarySpecialty)))).sort();
 }
 
+function normalizeDigitsTail(phone: string | null | undefined): string {
+  if (!phone) return "";
+  const digits = phone.replace(/\D/g, "");
+  return digits.length >= 10 ? digits.slice(-10) : digits;
+}
+
+export function matchDoctorRegisteredPhone(
+  storedPhones: Array<string | null | undefined>,
+  candidatePhone: string
+): boolean {
+  const candTail = normalizeDigitsTail(candidatePhone);
+  if (!candTail) return false;
+  return storedPhones.some((raw) => {
+    if (!raw || /x/i.test(raw)) return false;
+    const storedTail = normalizeDigitsTail(raw);
+    return Boolean(storedTail) && storedTail === candTail;
+  });
+}
+
 export async function claimDoctorProfileInSupabase(params: {
   nmcRegNo: string;
   phone: string;
@@ -537,7 +556,7 @@ export async function claimDoctorProfileInSupabase(params: {
   try {
     await client.query("BEGIN");
     const existingRes = await client.query<DoctorDbRow>(
-      `SELECT * FROM "Doctor" WHERE "nmcRegNo" = $1 OR "imaNumber" = $1 OR phone = $2 LIMIT 1`,
+      `SELECT * FROM "Doctor" WHERE UPPER("nmcRegNo") = UPPER($1) OR UPPER("imaNumber") = UPPER($1) OR phone = $2 LIMIT 1`,
       [params.nmcRegNo, params.phone]
     );
     const openingHoursJson = params.opdTimings
@@ -549,6 +568,21 @@ export async function claimDoctorProfileInSupabase(params: {
     if (existingRes.rows.length > 0) {
       const ex = existingRes.rows[0];
       doctorId = ex.id;
+      const privRes = await client.query<{ personalMobile: string | null }>(
+        `SELECT "personalMobile" FROM "DoctorPrivateContact" WHERE "doctorId" = $1 LIMIT 1`,
+        [doctorId]
+      );
+      const storedPhones = [ex.phone, privRes.rows[0]?.personalMobile];
+      const hasVerifiedContact = storedPhones.some((p) => Boolean(p && !/x/i.test(p) && p.replace(/\D/g, "").length >= 7));
+      if (hasVerifiedContact && !matchDoctorRegisteredPhone(storedPhones, params.phone)) {
+        await client.query("ROLLBACK");
+        return {
+          ok: false,
+          error:
+            "Phone number does not match the doctor's registered contact on file. Contact support for manual verification.",
+          status: 403,
+        };
+      }
       await client.query(
         `UPDATE "Doctor" SET
           "fullName" = COALESCE($1, "fullName"),

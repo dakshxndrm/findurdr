@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { signDoctorPortalToken, verifyDoctorPortalToken } from "@/lib/auth-server";
 import { listDoctorBookedAppointments } from "@/lib/appointments-db";
 import { issueOtpChallenge, normalizeIndianPhone, verifyOtpChallenge } from "@/lib/otp";
-import { getPool } from "@/lib/supabase-db";
+import { checkOtpIpRateLimit, getClientIp, parseJsonBody } from "@/lib/rate-limit";
+import { getPool, matchDoctorRegisteredPhone } from "@/lib/supabase-db";
 
 export async function GET(req: Request) {
   const token = req.headers.get("x-doctor-token");
@@ -32,14 +33,16 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
-  try {
-    const body = (await req.json()) as {
-      action: "send_otp" | "verify_login";
-      nmcRegNo?: string;
-      phone?: string;
-      otp?: string;
-    };
+  const parsed = await parseJsonBody<{
+    action: "send_otp" | "verify_login";
+    nmcRegNo?: string;
+    phone?: string;
+    otp?: string;
+  }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
+  try {
     const nmcRegNo = (body.nmcRegNo || "").trim().toUpperCase();
     const phone = normalizeIndianPhone(body.phone || "");
     if (!nmcRegNo || !phone) {
@@ -50,6 +53,12 @@ export async function POST(req: Request) {
     }
 
     if (body.action === "send_otp") {
+      if (!checkOtpIpRateLimit(getClientIp(req))) {
+        return NextResponse.json(
+          { error: "Too many OTP requests. Please wait a minute and try again." },
+          { status: 429 }
+        );
+      }
       const issued = await issueOtpChallenge({
         purpose: "doctor_portal",
         nmcRegNo,
@@ -78,9 +87,16 @@ export async function POST(req: Request) {
     }
 
     const pool = getPool();
-    const docRes = await pool.query<{ id: string; fullName: string }>(
-      `SELECT id, "fullName" FROM "Doctor"
-       WHERE UPPER("nmcRegNo") = $1 OR UPPER("imaNumber") = $1
+    const docRes = await pool.query<{
+      id: string;
+      fullName: string;
+      phone: string | null;
+      personalMobile: string | null;
+    }>(
+      `SELECT d.id, d."fullName", d.phone, p."personalMobile"
+       FROM "Doctor" d
+       LEFT JOIN "DoctorPrivateContact" p ON p."doctorId" = d.id
+       WHERE UPPER(d."nmcRegNo") = $1 OR UPPER(d."imaNumber") = $1
        LIMIT 1`,
       [nmcRegNo]
     );
@@ -95,11 +111,29 @@ export async function POST(req: Request) {
       );
     }
 
-    const doctorToken = signDoctorPortalToken({
-      doctorId: doc.id,
-      nmcRegNo,
-      fullName: doc.fullName,
-    });
+    if (!matchDoctorRegisteredPhone([doc.phone, doc.personalMobile], phone)) {
+      return NextResponse.json(
+        {
+          error:
+            "Phone number does not match the doctor's verified contact on file. Claim your profile or contact support first.",
+        },
+        { status: 403 }
+      );
+    }
+
+    let doctorToken: string;
+    try {
+      doctorToken = signDoctorPortalToken({
+        doctorId: doc.id,
+        nmcRegNo,
+        fullName: doc.fullName,
+      });
+    } catch {
+      return NextResponse.json(
+        { error: "Doctor portal session secret is not configured in production." },
+        { status: 503 }
+      );
+    }
     const appointments = await listDoctorBookedAppointments(doc.id);
 
     return NextResponse.json({
