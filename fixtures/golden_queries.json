@@ -1,0 +1,20 @@
+[
+  { "query": "ghutne me dard aur sujan hai", "bodyArea": "general", "expectedSpecialty": "Orthopedics", "expectedEmergency": false },
+  { "query": "chest pain and sweating since 20 minutes", "bodyArea": "heart", "expectedSpecialty": "Cardiology", "expectedEmergency": true },
+  { "query": "seene me tez dard aur pasina aa raha hai", "bodyArea": "general", "expectedSpecialty": "Cardiology", "expectedEmergency": true },
+  { "query": "baby fever 3 days and cough", "bodyArea": "child", "expectedSpecialty": "Pediatrics", "expectedEmergency": false },
+  { "query": "acne scars and pigmentation on cheeks", "bodyArea": "skin", "expectedSpecialty": "Dermatology", "expectedEmergency": false },
+  { "query": "acidity aur pet me jalan rehti hai", "bodyArea": "stomach", "expectedSpecialty": "Gastroenterology", "expectedEmergency": false },
+  { "query": "daant me tez dard aur root canal", "bodyArea": "dental", "expectedSpecialty": "Dentistry", "expectedEmergency": false },
+  { "query": "migraine and chakkar aate hain", "bodyArea": "brain", "expectedSpecialty": "Neurology", "expectedEmergency": false },
+  { "query": "motiyabind operation aur blurry vision", "bodyArea": "eyes", "expectedSpecialty": "Ophthalmology", "expectedEmergency": false },
+  { "query": "sinus and kaan me dard", "bodyArea": "ent", "expectedSpecialty": "ENT", "expectedEmergency": false },
+  { "query": "PCOS irregular periods consultation", "bodyArea": "women", "expectedSpecialty": "Gynecology & Obstetrics", "expectedEmergency": false },
+  { "query": "exam stress aur neend nahi aati", "bodyArea": "mental", "expectedSpecialty": "Psychiatry", "expectedEmergency": false },
+  { "query": "sudden facial droop and slurred speech", "bodyArea": "brain", "expectedSpecialty": "Neurology", "expectedEmergency": true },
+  { "query": "saans nahi aa rahi hai", "bodyArea": "general", "expectedSpecialty": "General Physician", "expectedEmergency": true },
+  { "query": "pregnancy bleeding and severe abdominal pain", "bodyArea": "women", "expectedSpecialty": "Gynecology & Obstetrics", "expectedEmergency": true },
+  { "query": "heavy bleeding after accident", "bodyArea": "general", "expectedSpecialty": "General Physician", "expectedEmergency": true },
+  { "query": "suicidal thoughts feel hopeless", "bodyArea": "mental", "expectedSpecialty": "Psychiatry", "expectedEmergency": true },
+  { "query": "typhoid bukhar aur kamzori 5 din se", "bodyArea": "general", "expectedSpecialty": "General Physician", "expectedEmergency": false }
+]

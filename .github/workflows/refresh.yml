@@ -1,0 +1,73 @@
+name: Weekly Kota Data Refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_match:
+        description: "Run Google place_id matching for unlinked spine doctors"
+        required: false
+        default: "true"
+        type: boolean
+  schedule:
+    - cron: "0 20 * * 0" # Sundays 20:00 UTC
+
+jobs:
+  refresh-kota:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          python -m pip install -r collector/requirements.txt
+
+      - name: Run tests before refresh
+        run: |
+          npm test
+          python -m pytest collector/tests
+
+      - name: Initialize schema & run source healthcheck
+        run: |
+          python -m collector.db_init
+          python -m collector.healthcheck
+
+      - name: Run FindUrDr weekly pipeline (Kota)
+        env:
+          SUPABASE_DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          BOT_CONTACT_EMAIL: ${{ secrets.BOT_CONTACT_EMAIL }}
+          ENABLE_IMA_LIVE: "false"
+          ENABLE_NMC: "false"
+          ENABLE_SERPAPI: "false"
+        run: |
+          if [ "${{ github.event.inputs.run_match }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
+            STAGES="spine,match,quality,score,report"
+          else
+            STAGES="spine,quality,score,report"
+          fi
+          python -m collector.pipeline run --city kota --stages "$STAGES"
+          python -m collector.pipeline status --city kota
+
+      - name: Check alert conditions
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+        run: |
+          python -c "import asyncio, json; from collector.alerts import evaluate_alert_conditions, dispatch_alerts; a = evaluate_alert_conditions(); print(json.dumps(a)); asyncio.run(dispatch_alerts(a))"
+
+      - name: Upload data quality report
+        uses: actions/upload-artifact@v4
+        with:
+          name: kota-data-quality-report
+          path: reports/kota_data_quality.md

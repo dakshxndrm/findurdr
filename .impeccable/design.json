@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "name": "FindUrDr. Clinical Daylight & Cobalt",
+  "direction": "Clean Clinical Daylight & Cobalt",
+  "tokens": {
+    "background": "#F8FAFC",
+    "surface": "#FFFFFF",
+    "surfaceMuted": "#F1F5F9",
+    "foreground": "#0F172A",
+    "textSecondary": "#475569",
+    "borderSubtle": "#E2E8F0",
+    "primary": "#1D4ED8",
+    "primaryHover": "#1E40AF",
+    "primarySoft": "#EFF6FF",
+    "verified": "#059669",
+    "seal": "#B45309",
+    "emergency": "#DC2626"
+  },
+  "typography": {
+    "display": "Plus Jakarta Sans",
+    "sans": "Inter"
+  },
+  "features": {
+    "dynamicClinicMapsLink": true,
+    "feeWithTypicalRangeFallback": true,
+    "authenticatedBookingAndHealthVault": true,
+    "documentStoragePhase1": "google_drive_with_staged_db_fallback"
+  }
+}

@@ -1,0 +1,39 @@
+city: Kota
+state: Rajasthan
+hospitals:
+  - name: Sudha Hospital & Medical Research Centre
+    locality: Talwandi
+    url: https://sudhahospitalkota.com/
+    doctor_list_urls:
+      - https://sudhahospitalkota.com/
+    phone: "+91 744 243 6000"
+  - name: Maitri Hospital
+    locality: Talwandi
+    url: https://maitrihospital.com/
+    doctor_list_urls:
+      - https://maitrihospital.com/
+    phone: "+91 744 242 2000"
+  - name: Kota Heart Institute & General Hospital
+    locality: Talwandi
+    url: https://kotaheartinstitute.in/
+    doctor_list_urls:
+      - https://kotaheartinstitute.in/
+    phone: "+91 744 242 7456"
+  - name: Bharat Vikas Parishad Hospital & Research Centre
+    locality: Dadabari
+    url: https://bvphospital.org/
+    doctor_list_urls:
+      - https://bvphospital.org/
+    phone: "+91 744 250 1100"
+  - name: Jaiswal Hospital & Neuro Institute
+    locality: Vigyan Nagar
+    url: https://www.jaiswalhospital.com/
+    doctor_list_urls:
+      - https://www.jaiswalhospital.com/
+    phone: "+91 744 240 2020"
+  - name: Government Medical College & Attached Hospitals (NMCH / MBS), Kota
+    locality: Rangbari
+    url: https://education.rajasthan.gov.in/content/raj/education/kota-medical-college/en/home.html
+    doctor_list_urls:
+      - https://education.rajasthan.gov.in/content/raj/education/kota-medical-college/en/home.html
+    phone: "+91 744 247 1664"

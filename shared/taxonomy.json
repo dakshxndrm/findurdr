@@ -1,0 +1,839 @@
+{
+  "version": "1.0.0",
+  "specialties": {
+    "general_medicine": {
+      "label": "General Physician",
+      "aliases_en": ["general medicine", "internal medicine", "family physician", "md medicine", "general doctor", "physician"],
+      "aliases_hi": ["सामान्य चिकित्सक", "जनरल फिजिशियन"],
+      "aliases_hinglish": ["bukhar ka doctor", "normal doctor", "family doctor"],
+      "degrees": ["MBBS", "MD Medicine", "MD General Medicine", "DNB General Medicine", "DNB Medicine"],
+      "conditions": ["viral_fever", "typhoid_dengue", "hypertension", "diabetes_care", "thyroid_disorder", "weakness_fatigue"],
+      "procedures": ["health_checkup", "ecg_screening"]
+    },
+    "cardiology": {
+      "label": "Cardiology",
+      "aliases_en": ["cardiologist", "heart specialist", "cardiac", "interventional cardiology"],
+      "aliases_hi": ["हृदय रोग विशेषज्ञ", "दिल का डॉक्टर"],
+      "aliases_hinglish": ["dil ka doctor", "heart ka doctor", "bp specialist"],
+      "degrees": ["DM Cardiology", "DNB Cardiology", "MD DM Cardiology"],
+      "conditions": ["chest_pain_eval", "hypertension", "cholesterol_care", "heart_failure", "arrhythmia"],
+      "procedures": ["angiography", "angioplasty_stent", "echo_2d", "ecg_screening"]
+    },
+    "orthopedics": {
+      "label": "Orthopedics",
+      "aliases_en": ["orthopaedic", "orthopedic", "ortho", "bone doctor", "joint surgeon", "spine surgeon"],
+      "aliases_hi": ["हड्डी रोग विशेषज्ञ", "हड्डी का डॉक्टर"],
+      "aliases_hinglish": ["haddi ka doctor", "ghutne ka doctor", "kamar dard ka doctor"],
+      "degrees": ["MS Ortho", "MS Orthopaedics", "D.Ortho", "DNB Ortho", "DNB Orthopaedics", "MCh Ortho"],
+      "conditions": ["knee_pain", "back_pain", "sciatica_slip_disc", "fracture_trauma", "acl_sports_injury", "arthritis"],
+      "procedures": ["knee_replacement", "hip_replacement", "arthroscopy", "plaster_fixation"]
+    },
+    "dermatology": {
+      "label": "Dermatology",
+      "aliases_en": ["dermatologist", "skin specialist", "skin and hair", "trichologist", "venereology"],
+      "aliases_hi": ["त्वचा रोग विशेषज्ञ", "चर्म रोग विशेषज्ञ"],
+      "aliases_hinglish": ["skin ka doctor", "chamdi ka doctor", "baal jhadne ka doctor"],
+      "degrees": ["MD Dermatology", "MD Skin", "DVD", "DDVL", "DNB Dermatology"],
+      "conditions": ["acne_scars", "hair_fall", "eczema_psoriasis", "fungal_infection", "pigmentation_melasma"],
+      "procedures": ["prp_hair", "laser_skin", "chemical_peel"]
+    },
+    "pediatrics": {
+      "label": "Pediatrics",
+      "aliases_en": ["pediatrician", "paediatrician", "child specialist", "neonatologist", "kids doctor"],
+      "aliases_hi": ["बाल रोग विशेषज्ञ", "बच्चों का डॉक्टर"],
+      "aliases_hinglish": ["bachchon ka doctor", "bacche ka doctor", "newborn doctor"],
+      "degrees": ["MD Pediatrics", "MD Paediatrics", "DCH", "DNB Pediatrics", "DM Neonatology"],
+      "conditions": ["child_fever", "newborn_care", "child_asthma_cough", "child_growth_nutrition"],
+      "procedures": ["child_vaccination", "nebulization"]
+    },
+    "gynecology_obstetrics": {
+      "label": "Gynecology & Obstetrics",
+      "aliases_en": ["gynecology", "gynaecology", "gynecologist", "gynaecologist", "obstetrician", "obgyn", "women specialist", "maternity"],
+      "aliases_hi": ["स्त्री रोग विशेषज्ञ", "महिला डॉक्टर"],
+      "aliases_hinglish": ["mahila doctor", "lady doctor", "delivery doctor", "pcos doctor"],
+      "degrees": ["MS Obstetrics & Gynaecology", "MS OBG", "MD OBG", "DGO", "DNB OBG"],
+      "conditions": ["pregnancy_antenatal", "pcos_periods", "infertility_care", "menopause_care"],
+      "procedures": ["normal_delivery", "c_section", "laparoscopy_gyn", "ultrasound_obg"]
+    },
+    "ent": {
+      "label": "ENT",
+      "aliases_en": ["ear nose throat", "otolaryngologist", "ent specialist", "head and neck"],
+      "aliases_hi": ["कान नाक गला विशेषज्ञ"],
+      "aliases_hinglish": ["kaan naak gala doctor", "sinus doctor"],
+      "degrees": ["MS ENT", "DLO", "DNB ENT"],
+      "conditions": ["sinus_allergy", "tonsils_throat", "ear_infection_wax", "hearing_loss", "vertigo_balance"],
+      "procedures": ["endoscopic_sinus", "tonsillectomy", "audiometry"]
+    },
+    "dentistry": {
+      "label": "Dentistry",
+      "aliases_en": ["dentist", "dental surgeon", "endodontist", "orthodontist", "prosthodontist"],
+      "aliases_hi": ["दंत चिकित्सक", "दांत का डॉक्टर"],
+      "aliases_hinglish": ["daant ka doctor", "root canal doctor"],
+      "degrees": ["BDS", "MDS", "MDS Endodontics", "MDS Orthodontics", "MDS Prosthodontics"],
+      "conditions": ["tooth_pain_cavity", "wisdom_tooth", "gum_bleeding", "crooked_teeth"],
+      "procedures": ["root_canal", "dental_crown", "braces_aligners", "dental_implant", "scaling_cleaning"]
+    },
+    "ophthalmology": {
+      "label": "Ophthalmology",
+      "aliases_en": ["ophthalmologist", "eye specialist", "eye surgeon", "retina specialist"],
+      "aliases_hi": ["नेत्र रोग विशेषज्ञ", "आंख का डॉक्टर"],
+      "aliases_hinglish": ["aankh ka doctor", "motiyabind doctor"],
+      "degrees": ["MS Ophthalmology", "DOMS", "DNB Ophthalmology", "DO"],
+      "conditions": ["blurry_vision", "cataract", "eye_infection_redness", "glaucoma", "diabetic_retinopathy"],
+      "procedures": ["cataract_surgery", "lasik_surgery", "refraction_check"]
+    },
+    "neurology": {
+      "label": "Neurology",
+      "aliases_en": ["neurologist", "brain and nerve specialist", "neuro physician"],
+      "aliases_hi": ["मस्तिष्क एवं तंत्रिका रोग विशेषज्ञ", "दिमाग का डॉक्टर"],
+      "aliases_hinglish": ["dimag ka doctor", "naso ka doctor", "migraine doctor"],
+      "degrees": ["DM Neurology", "DNB Neurology", "MCh Neurosurgery"],
+      "conditions": ["migraine_headache", "epilepsy_seizures", "neuropathy_nerve_pain", "stroke_recovery", "vertigo_balance"],
+      "procedures": ["eeg_test", "emg_ncv"]
+    },
+    "gastroenterology": {
+      "label": "Gastroenterology",
+      "aliases_en": ["gastroenterologist", "hepatologist", "stomach specialist", "liver specialist"],
+      "aliases_hi": ["पेट एवं लिवर रोग विशेषज्ञ"],
+      "aliases_hinglish": ["pet ka doctor", "liver ka doctor", "gas acidity doctor"],
+      "degrees": ["DM Gastroenterology", "DNB Gastroenterology", "DM Hepatology", "MCh GI Surgery"],
+      "conditions": ["acidity_gastric", "ibs_stomach_pain", "liver_jaundice", "gallbladder_stone", "ulcer"],
+      "procedures": ["endoscopy", "colonoscopy", "ercp"]
+    },
+    "urology": {
+      "label": "Urology",
+      "aliases_en": ["urologist", "andrologist", "kidney stone surgeon", "urinary specialist"],
+      "aliases_hi": ["मूत्र रोग विशेषज्ञ"],
+      "aliases_hinglish": ["peshab ka doctor", "pathri ka doctor"],
+      "degrees": ["MCh Urology", "DNB Urology"],
+      "conditions": ["kidney_stone_pain", "uti_urinary", "prostate_care"],
+      "procedures": ["lithotripsy_urs", "turp_prostate"]
+    },
+    "psychiatry": {
+      "label": "Psychiatry",
+      "aliases_en": ["psychiatrist", "mental health specialist", "neuropsychiatrist", "counsellor"],
+      "aliases_hi": ["मनोरोग विशेषज्ञ", "मानसिक स्वास्थ्य डॉक्टर"],
+      "aliases_hinglish": ["dimag tension doctor", "neend ka doctor", "anxiety doctor"],
+      "degrees": ["MD Psychiatry", "DPM", "DNB Psychiatry"],
+      "conditions": ["anxiety_panic", "depression_mood", "insomnia_sleep", "exam_stress", "ocd_adhd"],
+      "procedures": ["cbt_counselling", "medication_management"]
+    },
+    "pulmonology": {
+      "label": "Pulmonology",
+      "aliases_en": ["pulmonologist", "chest physician", "respiratory specialist", "lung doctor", "tb chest"],
+      "aliases_hi": ["फेफड़ा एवं श्वास रोग विशेषज्ञ"],
+      "aliases_hinglish": ["saans ka doctor", "asthma doctor", "khansi ka doctor"],
+      "degrees": ["MD Pulmonary Medicine", "MD TB & Chest", "DM Pulmonary", "DTCD", "DNB Respiratory"],
+      "conditions": ["asthma_wheezing", "chronic_cough", "copd_breathing", "sleep_apnea", "tuberculosis"],
+      "procedures": ["spirometry_pft", "bronchoscopy"]
+    },
+    "endocrinology": {
+      "label": "Endocrinology",
+      "aliases_en": ["endocrinologist", "diabetologist", "hormone specialist", "thyroid specialist"],
+      "aliases_hi": ["अंतःस्रावी एवं मधुमेह रोग विशेषज्ञ"],
+      "aliases_hinglish": ["sugar ka doctor", "thyroid ka doctor", "hormone doctor"],
+      "degrees": ["DM Endocrinology", "DNB Endocrinology"],
+      "conditions": ["diabetes_care", "thyroid_disorder", "pcos_periods", "osteoporosis_growth"],
+      "procedures": ["hba1c_cgm_care"]
+    },
+    "nephrology": {
+      "label": "Nephrology",
+      "aliases_en": ["nephrologist", "kidney physician", "renal specialist"],
+      "aliases_hi": ["गुर्दा रोग विशेषज्ञ", "किडनी डॉक्टर"],
+      "aliases_hinglish": ["kidney ka doctor", "dialysis doctor"],
+      "degrees": ["DM Nephrology", "DNB Nephrology"],
+      "conditions": ["chronic_kidney_disease", "kidney_swelling_creatinine", "diabetic_nephropathy"],
+      "procedures": ["dialysis_care", "renal_biopsy"]
+    },
+    "general_surgery": {
+      "label": "General Surgery",
+      "aliases_en": ["general surgeon", "laparoscopic surgeon", "proctologist"],
+      "aliases_hi": ["शल्य चिकित्सक", "जनरल सर्जन"],
+      "aliases_hinglish": ["operation ka doctor", "piles hernia doctor", "surgeon"],
+      "degrees": ["MS General Surgery", "DNB General Surgery", "FMAS", "FIAGES"],
+      "conditions": ["piles_fissure", "hernia_hydrocele", "appendicitis", "gallbladder_stone"],
+      "procedures": ["laparoscopic_surgery", "hernia_repair", "piles_laser"]
+    },
+    "oncology": {
+      "label": "Oncology",
+      "aliases_en": ["oncologist", "cancer specialist", "medical oncologist", "surgical oncologist"],
+      "aliases_hi": ["कैंसर रोग विशेषज्ञ"],
+      "aliases_hinglish": ["cancer ka doctor", "chemo doctor"],
+      "degrees": ["DM Medical Oncology", "MCh Surgical Oncology", "MD Radiotherapy"],
+      "conditions": ["tumor_biopsy_eval", "cancer_follow_up"],
+      "procedures": ["chemotherapy", "radiation_therapy", "oncosurgery"]
+    },
+    "physiotherapy": {
+      "label": "Physiotherapy",
+      "aliases_en": ["physiotherapist", "physical therapist", "rehab specialist", "chiropractor"],
+      "aliases_hi": ["फिजियोथेरेपिस्ट"],
+      "aliases_hinglish": ["physio", "kasrat doctor", "rehab"],
+      "degrees": ["BPT", "MPT"],
+      "conditions": ["back_pain", "knee_pain", "acl_sports_injury", "stroke_recovery", "neck_stiffness"],
+      "procedures": ["manual_therapy", "electrotherapy_rehab"]
+    },
+    "ayush": {
+      "label": "AYUSH (Ayurveda / Homeopathy)",
+      "aliases_en": ["ayurveda", "ayurvedic", "bams", "homeopathy", "homeopathic", "bhms", "unani"],
+      "aliases_hi": ["आयुर्वेदिक चिकित्सक", "होम्योपैथिक चिकित्सक"],
+      "aliases_hinglish": ["ayurvedic doctor", "homeopathy doctor", "desi dawai"],
+      "degrees": ["BAMS", "MD Ayurveda", "BHMS", "MD Homeopathy", "BUMS"],
+      "conditions": ["chronic_joint_care", "digestive_wellness", "skin_allergy_ayush"],
+      "procedures": ["panchakarma"]
+    }
+  },
+  "conditions": {
+    "viral_fever": {
+      "label": "Viral fever & cough",
+      "hinglish": ["bukhar", "sardi", "khansi", "zukam", "viral", "body ache"],
+      "specialties": ["general_medicine", "pediatrics"]
+    },
+    "typhoid_dengue": {
+      "label": "Typhoid, dengue & malaria",
+      "hinglish": ["typhoid", "dengue", "malaria", "platelets", "tez bukhar"],
+      "specialties": ["general_medicine"]
+    },
+    "hypertension": {
+      "label": "High blood pressure (BP)",
+      "hinglish": ["high bp", "blood pressure", "bp badhna"],
+      "specialties": ["cardiology", "general_medicine"]
+    },
+    "chest_pain_eval": {
+      "label": "Chest discomfort & heart evaluation",
+      "hinglish": ["seene me dard", "seene me tez dard", "seene me", "chest pain", "dil ki dhadkan", "palpitations"],
+      "specialties": ["cardiology"]
+    },
+    "cholesterol_care": {
+      "label": "Cholesterol & lipid care",
+      "hinglish": ["cholesterol", "lipid profile"],
+      "specialties": ["cardiology", "general_medicine"]
+    },
+    "heart_failure": {
+      "label": "Heart weakness / breathlessness",
+      "hinglish": ["saans phoolna", "heart failure"],
+      "specialties": ["cardiology"]
+    },
+    "arrhythmia": {
+      "label": "Irregular heartbeat / palpitations",
+      "hinglish": ["dhadkan tez", "palpitation"],
+      "specialties": ["cardiology"]
+    },
+    "knee_pain": {
+      "label": "Knee pain & arthritis",
+      "hinglish": ["ghutne me dard", "ghutna sujan", "ghutne", "ghutna", "knee pain", "joint pain"],
+      "specialties": ["orthopedics", "physiotherapy"]
+    },
+    "back_pain": {
+      "label": "Back & neck pain",
+      "hinglish": ["kamar dard", "peeth dard", "gardan dard", "back pain", "neck pain"],
+      "specialties": ["orthopedics", "physiotherapy"]
+    },
+    "sciatica_slip_disc": {
+      "label": "Sciatica & slip disc",
+      "hinglish": ["sciatica", "slip disc", "spine", "kamar ki nas"],
+      "specialties": ["orthopedics", "neurology"]
+    },
+    "fracture_trauma": {
+      "label": "Fracture & bone injury",
+      "hinglish": ["haddi tootna", "fracture", "moch", "sprain", "chot"],
+      "specialties": ["orthopedics"]
+    },
+    "acl_sports_injury": {
+      "label": "ACL tear & sports injury",
+      "hinglish": ["acl", "ligament", "meniscus", "sports injury"],
+      "specialties": ["orthopedics", "physiotherapy"]
+    },
+    "arthritis": {
+      "label": "Arthritis & joint stiffness",
+      "hinglish": ["gathiya", "arthritis", "jodon me dard"],
+      "specialties": ["orthopedics"]
+    },
+    "acne_scars": {
+      "label": "Acne, pimples & scars",
+      "hinglish": ["acne", "pimple", "keel muhase", "daag", "scars"],
+      "specialties": ["dermatology"]
+    },
+    "hair_fall": {
+      "label": "Hair fall & dandruff",
+      "hinglish": ["baal jhadna", "hair fall", "ganjapan", "dandruff", "roosi"],
+      "specialties": ["dermatology"]
+    },
+    "eczema_psoriasis": {
+      "label": "Eczema, psoriasis & skin rash",
+      "hinglish": ["khujli", "eczema", "psoriasis", "skin rash", "skin allergy"],
+      "specialties": ["dermatology"]
+    },
+    "fungal_infection": {
+      "label": "Fungal infection / ringworm",
+      "hinglish": ["daad", "khaj", "fungal", "ringworm"],
+      "specialties": ["dermatology"]
+    },
+    "pigmentation_melasma": {
+      "label": "Pigmentation & melasma",
+      "hinglish": ["jhaiya", "pigmentation", "melasma", "dark spots"],
+      "specialties": ["dermatology"]
+    },
+    "child_fever": {
+      "label": "Child fever, cold & infection",
+      "hinglish": ["bacche ko bukhar", "child fever", "baby cough"],
+      "specialties": ["pediatrics"]
+    },
+    "newborn_care": {
+      "label": "Newborn & infant care",
+      "hinglish": ["newborn", "navjat", "baby care"],
+      "specialties": ["pediatrics"]
+    },
+    "child_asthma_cough": {
+      "label": "Childhood asthma & wheezing",
+      "hinglish": ["child asthma", "bacche ko khansi"],
+      "specialties": ["pediatrics", "pulmonology"]
+    },
+    "child_growth_nutrition": {
+      "label": "Child growth & nutrition",
+      "hinglish": ["child growth", "bhook na lagna"],
+      "specialties": ["pediatrics"]
+    },
+    "pregnancy_antenatal": {
+      "label": "Pregnancy & antenatal care",
+      "hinglish": ["pregnancy", "garbhavastha", "delivery", "antenatal"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "pcos_periods": {
+      "label": "PCOS & irregular periods",
+      "hinglish": ["pcos", "pcod", "periods", "mahwari"],
+      "specialties": ["gynecology_obstetrics", "endocrinology"]
+    },
+    "infertility_care": {
+      "label": "Fertility evaluation",
+      "hinglish": ["infertility", "conceive"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "menopause_care": {
+      "label": "Menopause & hormonal care",
+      "hinglish": ["menopause", "hot flashes"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "sinus_allergy": {
+      "label": "Sinus & nasal allergy",
+      "hinglish": ["sinus", "naak band", "chheenk"],
+      "specialties": ["ent"]
+    },
+    "tonsils_throat": {
+      "label": "Tonsils & sore throat",
+      "hinglish": ["tonsil", "gale me dard", "kharaash"],
+      "specialties": ["ent"]
+    },
+    "ear_infection_wax": {
+      "label": "Ear pain, infection & wax",
+      "hinglish": ["kaan dard", "ear pain", "ear wax"],
+      "specialties": ["ent"]
+    },
+    "hearing_loss": {
+      "label": "Hearing difficulty",
+      "hinglish": ["kam sunai dena", "hearing loss"],
+      "specialties": ["ent"]
+    },
+    "vertigo_balance": {
+      "label": "Vertigo & dizziness",
+      "hinglish": ["chakkar", "vertigo", "sir ghoomna"],
+      "specialties": ["ent", "neurology"]
+    },
+    "tooth_pain_cavity": {
+      "label": "Tooth pain & cavities",
+      "hinglish": ["daant dard", "toothache", "keeda lagna", "cavity"],
+      "specialties": ["dentistry"]
+    },
+    "wisdom_tooth": {
+      "label": "Wisdom tooth pain",
+      "hinglish": ["akal daad", "wisdom tooth"],
+      "specialties": ["dentistry"]
+    },
+    "gum_bleeding": {
+      "label": "Gum bleeding & swelling",
+      "hinglish": ["masoodo me khoon", "gum bleeding"],
+      "specialties": ["dentistry"]
+    },
+    "crooked_teeth": {
+      "label": "Teeth alignment & gap",
+      "hinglish": ["tedhe daant", "teeth gap"],
+      "specialties": ["dentistry"]
+    },
+    "blurry_vision": {
+      "label": "Blurry vision & glasses check",
+      "hinglish": ["dhundhla dikhna", "blurry vision", "chashma"],
+      "specialties": ["ophthalmology"]
+    },
+    "cataract": {
+      "label": "Cataract (Motiyabind)",
+      "hinglish": ["motiyabind", "cataract"],
+      "specialties": ["ophthalmology"]
+    },
+    "eye_infection_redness": {
+      "label": "Eye redness, pain & allergy",
+      "hinglish": ["aankh laal", "eye pain", "aankh me jalan"],
+      "specialties": ["ophthalmology"]
+    },
+    "glaucoma": {
+      "label": "Glaucoma / eye pressure",
+      "hinglish": ["glaucoma", "kala motiya"],
+      "specialties": ["ophthalmology"]
+    },
+    "diabetic_retinopathy": {
+      "label": "Diabetic eye screening",
+      "hinglish": ["retina", "diabetic eye"],
+      "specialties": ["ophthalmology"]
+    },
+    "migraine_headache": {
+      "label": "Migraine & chronic headache",
+      "hinglish": ["migraine", "sir dard", "aadhe sir dard"],
+      "specialties": ["neurology"]
+    },
+    "epilepsy_seizures": {
+      "label": "Epilepsy & seizure care",
+      "hinglish": ["mirgi", "daura", "seizure", "epilepsy"],
+      "specialties": ["neurology"]
+    },
+    "neuropathy_nerve_pain": {
+      "label": "Nerve pain, numbness & tingling",
+      "hinglish": ["jhunjhuni", "sunn hona", "nerve pain", "naso me dard"],
+      "specialties": ["neurology"]
+    },
+    "stroke_recovery": {
+      "label": "Stroke rehabilitation",
+      "hinglish": ["lakwa recovery", "paralysis rehab"],
+      "specialties": ["neurology", "physiotherapy"]
+    },
+    "acidity_gastric": {
+      "label": "Acidity, gas & reflux",
+      "hinglish": ["acidity", "gas", "pet me jalan", "khatti dakar"],
+      "specialties": ["gastroenterology", "general_medicine"]
+    },
+    "ibs_stomach_pain": {
+      "label": "Stomach pain, IBS & constipation",
+      "hinglish": ["pet dard", "kabz", "dast", "ibs", "stomach pain"],
+      "specialties": ["gastroenterology"]
+    },
+    "liver_jaundice": {
+      "label": "Fatty liver & jaundice",
+      "hinglish": ["piliya", "jaundice", "fatty liver", "liver"],
+      "specialties": ["gastroenterology"]
+    },
+    "gallbladder_stone": {
+      "label": "Gallbladder stone",
+      "hinglish": ["pitt ki thaili me pathri", "gallbladder stone"],
+      "specialties": ["gastroenterology", "general_surgery"]
+    },
+    "ulcer": {
+      "label": "Stomach ulcer",
+      "hinglish": ["pet me chhale", "ulcer"],
+      "specialties": ["gastroenterology"]
+    },
+    "kidney_stone_pain": {
+      "label": "Kidney stone & flank pain",
+      "hinglish": ["kidney stone", "gurde me pathri", "pathri"],
+      "specialties": ["urology"]
+    },
+    "uti_urinary": {
+      "label": "Urinary infection & burning",
+      "hinglish": ["peshab me jalan", "uti", "bar bar peshab"],
+      "specialties": ["urology", "general_medicine"]
+    },
+    "prostate_care": {
+      "label": "Prostate care",
+      "hinglish": ["prostate", "gland"],
+      "specialties": ["urology"]
+    },
+    "anxiety_panic": {
+      "label": "Anxiety & panic episodes",
+      "hinglish": ["ghabrahat", "anxiety", "bechaini", "panic"],
+      "specialties": ["psychiatry"]
+    },
+    "depression_mood": {
+      "label": "Depression & persistent low mood",
+      "hinglish": ["udaasi", "depression", "mann nahi lagna"],
+      "specialties": ["psychiatry"]
+    },
+    "insomnia_sleep": {
+      "label": "Insomnia & sleep trouble",
+      "hinglish": ["neend nahi aana", "insomnia", "sleep problem"],
+      "specialties": ["psychiatry"]
+    },
+    "exam_stress": {
+      "label": "Exam stress & academic burnout",
+      "hinglish": ["exam stress", "padhai ki tension", "coaching stress", "jee neet stress"],
+      "specialties": ["psychiatry"]
+    },
+    "ocd_adhd": {
+      "label": "OCD, focus & behavioral care",
+      "hinglish": ["ocd", "adhd", "focus problem"],
+      "specialties": ["psychiatry"]
+    },
+    "asthma_wheezing": {
+      "label": "Asthma & wheezing",
+      "hinglish": ["dama", "asthma", "saans phoolna", "seeti bajna"],
+      "specialties": ["pulmonology", "general_medicine"]
+    },
+    "chronic_cough": {
+      "label": "Persistent cough (> 2 weeks)",
+      "hinglish": ["purani khansi", "chronic cough"],
+      "specialties": ["pulmonology", "general_medicine"]
+    },
+    "copd_breathing": {
+      "label": "COPD & chronic breathing issues",
+      "hinglish": ["copd", "lung problem"],
+      "specialties": ["pulmonology"]
+    },
+    "sleep_apnea": {
+      "label": "Snoring & sleep apnea",
+      "hinglish": ["kharrate", "sleep apnea"],
+      "specialties": ["pulmonology", "ent"]
+    },
+    "tuberculosis": {
+      "label": "TB evaluation & care",
+      "hinglish": ["tb", "tuberculosis"],
+      "specialties": ["pulmonology"]
+    },
+    "diabetes_care": {
+      "label": "Diabetes & blood sugar",
+      "hinglish": ["sugar", "diabetes", "madhumeh"],
+      "specialties": ["endocrinology", "general_medicine"]
+    },
+    "thyroid_disorder": {
+      "label": "Thyroid (Hypo / Hyper)",
+      "hinglish": ["thyroid", "tsh"],
+      "specialties": ["endocrinology", "general_medicine"]
+    },
+    "osteoporosis_growth": {
+      "label": "Hormonal bone / growth issues",
+      "hinglish": ["vitamin d", "calcium", "osteoporosis"],
+      "specialties": ["endocrinology", "orthopedics"]
+    },
+    "chronic_kidney_disease": {
+      "label": "Chronic kidney disease",
+      "hinglish": ["kidney failure", "ckd", "creatinine"],
+      "specialties": ["nephrology"]
+    },
+    "kidney_swelling_creatinine": {
+      "label": "High creatinine & body swelling",
+      "hinglish": ["creatinine badhna", "pairon me sujan"],
+      "specialties": ["nephrology"]
+    },
+    "diabetic_nephropathy": {
+      "label": "Diabetic kidney care",
+      "hinglish": ["sugar kidney"],
+      "specialties": ["nephrology"]
+    },
+    "piles_fissure": {
+      "label": "Piles, fissure & fistula",
+      "hinglish": ["bawasir", "piles", "fissure", "fistula"],
+      "specialties": ["general_surgery", "gastroenterology"]
+    },
+    "hernia_hydrocele": {
+      "label": "Hernia & hydrocele",
+      "hinglish": ["hernia", "hydrocele"],
+      "specialties": ["general_surgery"]
+    },
+    "appendicitis": {
+      "label": "Appendicitis evaluation",
+      "hinglish": ["appendix"],
+      "specialties": ["general_surgery"]
+    },
+    "tumor_biopsy_eval": {
+      "label": "Lump / biopsy evaluation",
+      "hinglish": ["gaanth", "biopsy", "tumor"],
+      "specialties": ["oncology", "general_surgery"]
+    },
+    "cancer_follow_up": {
+      "label": "Cancer care & second opinion",
+      "hinglish": ["cancer", "chemo"],
+      "specialties": ["oncology"]
+    },
+    "weakness_fatigue": {
+      "label": "Weakness, anemia & vitamin check",
+      "hinglish": ["kamzori", "thakan", "hemoglobin"],
+      "specialties": ["general_medicine"]
+    },
+    "neck_stiffness": {
+      "label": "Cervical & neck stiffness",
+      "hinglish": ["cervical", "gardan akadna"],
+      "specialties": ["orthopedics", "physiotherapy"]
+    },
+    "chronic_joint_care": {
+      "label": "Ayurvedic / holistic joint care",
+      "hinglish": ["ayurvedic joint", "panchakarma"],
+      "specialties": ["ayush"]
+    },
+    "digestive_wellness": {
+      "label": "Holistic digestive care",
+      "hinglish": ["ayurvedic pet"],
+      "specialties": ["ayush"]
+    },
+    "skin_allergy_ayush": {
+      "label": "Homeopathic / Ayurvedic skin care",
+      "hinglish": ["homeopathy skin"],
+      "specialties": ["ayush"]
+    }
+  },
+  "procedures": {
+    "knee_replacement": {
+      "label": "Knee replacement (TKR)",
+      "hinglish": ["knee replacement", "ghutna badalna"],
+      "specialties": ["orthopedics"]
+    },
+    "hip_replacement": {
+      "label": "Hip replacement",
+      "hinglish": ["hip replacement"],
+      "specialties": ["orthopedics"]
+    },
+    "arthroscopy": {
+      "label": "Keyhole joint arthroscopy",
+      "hinglish": ["arthroscopy", "ligament surgery"],
+      "specialties": ["orthopedics"]
+    },
+    "plaster_fixation": {
+      "label": "Plaster & fracture fixation",
+      "hinglish": ["plaster", "rod surgery"],
+      "specialties": ["orthopedics"]
+    },
+    "angiography": {
+      "label": "Coronary angiography",
+      "hinglish": ["angiography"],
+      "specialties": ["cardiology"]
+    },
+    "angioplasty_stent": {
+      "label": "Angioplasty & stenting",
+      "hinglish": ["angioplasty", "stent", "chhalla"],
+      "specialties": ["cardiology"]
+    },
+    "echo_2d": {
+      "label": "2D Echo",
+      "hinglish": ["2d echo", "echo test"],
+      "specialties": ["cardiology"]
+    },
+    "ecg_screening": {
+      "label": "ECG & health checkup",
+      "hinglish": ["ecg"],
+      "specialties": ["cardiology", "general_medicine"]
+    },
+    "prp_hair": {
+      "label": "PRP hair therapy",
+      "hinglish": ["prp", "hair prp"],
+      "specialties": ["dermatology"]
+    },
+    "laser_skin": {
+      "label": "Laser skin & scar treatment",
+      "hinglish": ["laser scar", "laser skin"],
+      "specialties": ["dermatology"]
+    },
+    "chemical_peel": {
+      "label": "Medical chemical peel",
+      "hinglish": ["peel", "pigmentation peel"],
+      "specialties": ["dermatology"]
+    },
+    "child_vaccination": {
+      "label": "Child vaccination",
+      "hinglish": ["vaccination", "teeka", "immunization"],
+      "specialties": ["pediatrics"]
+    },
+    "nebulization": {
+      "label": "Pediatric nebulization",
+      "hinglish": ["nebulizer", "bhaap"],
+      "specialties": ["pediatrics"]
+    },
+    "normal_delivery": {
+      "label": "Normal delivery support",
+      "hinglish": ["normal delivery"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "c_section": {
+      "label": "C-section delivery",
+      "hinglish": ["c section", "caesarean"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "laparoscopy_gyn": {
+      "label": "Gynecologic laparoscopy",
+      "hinglish": ["durbeen operation"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "ultrasound_obg": {
+      "label": "Antenatal ultrasound",
+      "hinglish": ["sonography", "ultrasound"],
+      "specialties": ["gynecology_obstetrics"]
+    },
+    "endoscopic_sinus": {
+      "label": "Endoscopic sinus care",
+      "hinglish": ["sinus surgery"],
+      "specialties": ["ent"]
+    },
+    "tonsillectomy": {
+      "label": "Tonsil surgery",
+      "hinglish": ["tonsil operation"],
+      "specialties": ["ent"]
+    },
+    "audiometry": {
+      "label": "Hearing test (Audiometry)",
+      "hinglish": ["hearing test"],
+      "specialties": ["ent"]
+    },
+    "root_canal": {
+      "label": "Root canal treatment (RCT)",
+      "hinglish": ["root canal", "rct"],
+      "specialties": ["dentistry"]
+    },
+    "dental_crown": {
+      "label": "Dental crown & cap",
+      "hinglish": ["daant pe cap", "zirconia crown"],
+      "specialties": ["dentistry"]
+    },
+    "braces_aligners": {
+      "label": "Braces & clear aligners",
+      "hinglish": ["braces", "aligners", "taar lagwana"],
+      "specialties": ["dentistry"]
+    },
+    "dental_implant": {
+      "label": "Dental implants",
+      "hinglish": ["dental implant"],
+      "specialties": ["dentistry"]
+    },
+    "scaling_cleaning": {
+      "label": "Teeth scaling & cleaning",
+      "hinglish": ["daant safai", "scaling"],
+      "specialties": ["dentistry"]
+    },
+    "cataract_surgery": {
+      "label": "Phaco cataract surgery",
+      "hinglish": ["motiyabind operation", "cataract surgery"],
+      "specialties": ["ophthalmology"]
+    },
+    "lasik_surgery": {
+      "label": "LASIK vision correction",
+      "hinglish": ["lasik", "chashma hatwana"],
+      "specialties": ["ophthalmology"]
+    },
+    "refraction_check": {
+      "label": "Vision & eye pressure check",
+      "hinglish": ["eye checkup"],
+      "specialties": ["ophthalmology"]
+    },
+    "eeg_test": {
+      "label": "EEG brain study",
+      "hinglish": ["eeg"],
+      "specialties": ["neurology"]
+    },
+    "emg_ncv": {
+      "label": "NCV / EMG nerve test",
+      "hinglish": ["ncv", "emg"],
+      "specialties": ["neurology"]
+    },
+    "endoscopy": {
+      "label": "Upper GI endoscopy",
+      "hinglish": ["endoscopy"],
+      "specialties": ["gastroenterology"]
+    },
+    "colonoscopy": {
+      "label": "Colonoscopy",
+      "hinglish": ["colonoscopy"],
+      "specialties": ["gastroenterology"]
+    },
+    "ercp": {
+      "label": "ERCP bile/stone procedure",
+      "hinglish": ["ercp"],
+      "specialties": ["gastroenterology"]
+    },
+    "lithotripsy_urs": {
+      "label": "Laser stone removal (URS/PCNL)",
+      "hinglish": ["laser pathri"],
+      "specialties": ["urology"]
+    },
+    "turp_prostate": {
+      "label": "Prostate surgery (TURP)",
+      "hinglish": ["prostate operation"],
+      "specialties": ["urology"]
+    },
+    "cbt_counselling": {
+      "label": "CBT & psychotherapy",
+      "hinglish": ["counselling", "therapy"],
+      "specialties": ["psychiatry"]
+    },
+    "medication_management": {
+      "label": "Psychiatric medication review",
+      "hinglish": ["stress medicine"],
+      "specialties": ["psychiatry"]
+    },
+    "spirometry_pft": {
+      "label": "Lung function test (PFT)",
+      "hinglish": ["pft", "spirometry"],
+      "specialties": ["pulmonology"]
+    },
+    "bronchoscopy": {
+      "label": "Bronchoscopy",
+      "hinglish": ["bronchoscopy"],
+      "specialties": ["pulmonology"]
+    },
+    "hba1c_cgm_care": {
+      "label": "HbA1c & insulin/CGM tuning",
+      "hinglish": ["hba1c", "insulin"],
+      "specialties": ["endocrinology"]
+    },
+    "dialysis_care": {
+      "label": "Hemodialysis management",
+      "hinglish": ["dialysis"],
+      "specialties": ["nephrology"]
+    },
+    "renal_biopsy": {
+      "label": "Kidney biopsy",
+      "hinglish": ["kidney biopsy"],
+      "specialties": ["nephrology"]
+    },
+    "laparoscopic_surgery": {
+      "label": "Laparoscopic surgery",
+      "hinglish": ["laparoscopy", "durbeen"],
+      "specialties": ["general_surgery"]
+    },
+    "hernia_repair": {
+      "label": "Hernia mesh repair",
+      "hinglish": ["hernia operation"],
+      "specialties": ["general_surgery"]
+    },
+    "piles_laser": {
+      "label": "Laser piles/fissure surgery",
+      "hinglish": ["laser bawasir"],
+      "specialties": ["general_surgery"]
+    },
+    "chemotherapy": {
+      "label": "Chemotherapy planning",
+      "hinglish": ["chemotherapy"],
+      "specialties": ["oncology"]
+    },
+    "radiation_therapy": {
+      "label": "Radiation oncology",
+      "hinglish": ["radiation"],
+      "specialties": ["oncology"]
+    },
+    "oncosurgery": {
+      "label": "Cancer surgery",
+      "hinglish": ["tumor surgery"],
+      "specialties": ["oncology"]
+    },
+    "manual_therapy": {
+      "label": "Manual & spine physiotherapy",
+      "hinglish": ["manual physio"],
+      "specialties": ["physiotherapy"]
+    },
+    "electrotherapy_rehab": {
+      "label": "Electrotherapy & post-op rehab",
+      "hinglish": ["ift", "tens", "rehab"],
+      "specialties": ["physiotherapy"]
+    },
+    "panchakarma": {
+      "label": "Panchakarma therapy",
+      "hinglish": ["panchakarma"],
+      "specialties": ["ayush"]
+    },
+    "health_checkup": {
+      "label": "Preventive health checkup",
+      "hinglish": ["full body checkup"],
+      "specialties": ["general_medicine"]
+    }
+  }
+}

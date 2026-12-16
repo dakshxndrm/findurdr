@@ -1,0 +1,6 @@
+{
+  "include": ["collector"],
+  "venvPath": "collector",
+  "venv": ".venv",
+  "pythonVersion": "3.14"
+}

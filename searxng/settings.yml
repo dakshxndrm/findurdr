@@ -1,0 +1,39 @@
+# SearXNG local settings for FindUrDr (free self-hosted metasearch)
+use_default_settings: true
+
+general:
+  instance_name: "FindUrDr SearXNG"
+  contact_url: "mailto:contact@findurdr.local"
+
+server:
+  port: 8080
+  bind_address: "127.0.0.1"
+  secret_key: "findurdr-local-searxng-dev-secret-key-2026"
+  limiter: false
+  image_proxy: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "en-IN"
+  formats:
+    - html
+    - json
+
+engines:
+  - name: google
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: startpage
+    disabled: false
+  - name: brave
+    disabled: false
+  - name: baidu
+    disabled: true
+  - name: sogou
+    disabled: true
+  - name: 360search
+    disabled: true

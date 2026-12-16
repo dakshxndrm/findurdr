@@ -1,0 +1,38 @@
+# Registered collector sources (v2 Section 5.1)
+# Orchestrator runs only enabled sources and enforces minimum 2.0s per-host delays.
+
+sources:
+  ima_csv:
+    enabled: true
+    rate_limit_s: 0.0
+    daily_cap: 0
+
+  manual_gold_set:
+    enabled: true
+    rate_limit_s: 0.0
+    daily_cap: 0
+
+  ima_live:
+    enabled: true # Polite DataTables scraper for imarajasthan.org/user/search-member-new
+    rate_limit_s: 2.0
+    daily_cap: 100
+
+  searxng:
+    enabled: true # Free self-hosted metasearch ($0 API cost)
+    rate_limit_s: 2.0
+    daily_cap: 0
+
+  nmc_register:
+    enabled: false # Disabled per user directive; rely on IMA list
+    rate_limit_s: 2.5
+    daily_cap: 100
+
+  google_places:
+    enabled: true # Used ONLY for place_id matching and live request-time details
+    rate_limit_s: 2.0
+    daily_cap: 200
+
+  serpapi_maps:
+    enabled: false # Optional; OFF by default and not recommended for public launch
+    rate_limit_s: 2.0
+    daily_cap: 0
