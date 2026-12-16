@@ -1,16 +1,16 @@
 # FindUrDr — Automated Project Progress Log
 
-> **Last Updated:** 2026-12-16 14:00 IST  
+> **Last Updated:** 2026-12-16 14:38 IST  
 > **Maintenance Rule:** Automatically update counts and task lists in this file after every response.
 
 ## Progress Counter
-- **Completed (`[x]`):** **57**
-- **Remaining / Next (`[ ]`):** **4**
-- **Completion:** **93.4%** (57 / 61 tracked items; Kota production & MNC GitHub workflow pushed to `main`/`develop`, `vitest` 50/50, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors; pending Vercel MCP auth/deploy + deferred user secrets)
+- **Completed (`[x]`):** **58**
+- **Remaining / Next (`[ ]`):** **3**
+- **Completion:** **95.1%** (58 / 61 tracked items; live on `https://findurdr.vercel.app`, Supabase IPv4 Transaction Pooler `aws-1-eu-west-1:6543` connected with `1,245` Kota doctors, Gemini `2.5-flash` triage live, exportable GitHub Rulesets ready)
 
 ---
 
-## Completed Tasks (57)
+## Completed Tasks (58)
 
 ### Plugins & Skills Setup
 1. [x] Installed Claude Code plugins (`typescript-lsp`, `pyright-lsp`, `security-guidance`, `pr-review-toolkit`, `commit-commands`) via `claude plugin install`
@@ -82,12 +82,12 @@
 55. [x] **SearXNG Shutdown & LLM-Verified Supabase Doctor List (`llm-doctor-verifier.ts`, `supabase-db.ts`, `recommend/route.ts`, `search/route.ts`):** Stopped local SearXNG daemon (`task-589` & WSL2 `searx.webapp`, confirmed `127.0.0.1:8080` down); added `queryCandidateDoctorsForRecommend` (retrieving specialty hits + keyword-matched `general_medicine` profiles from Supabase without `DoctorPrivateContact`), implemented grounded `verifyAndRankDoctorsWithLlm` (Gemini `2.0-flash`, strict candidate-ID whitelist, 2-min TTL cache, superlative sanitizer, deterministic fallback), wired into `/api/recommend`, descriptive `/api/doctors/search`, `HomeDirectoryClient.tsx`, `DoctorCard.tsx`, and `search/page.tsx`. Verified `vitest` (48/48 across 8 files), `eslint` (0 errors), and `next build` (24/24 routes).
 56. [x] **Gemini `2.5-flash` 2-Stage Decision Migration (`clinical-triage.ts`, `llm-doctor-verifier.ts`, `llm_extract.py`, `google_matcher.py`):** Replaced retired `gemini-2.0-flash`/`gemini-2.5-pro` calls with verified `gemini-2.5-flash` + `gemini-3-flash-preview` fallback across Stage 1 clinical triage and Stage 2 grounded doctor-fit evaluation; fixed missing `import os` in `collector/enrich/llm_extract.py` (`pyright` 0 errors).
 57. [x] **Kota Production Vercel Prep & MNC GitHub Workflow (`dakshxndrm/findurdr`):** Added `outputFileTracingIncludes` in `next.config.ts`, `vercel.json` (`maxDuration: 45`), serverless `pg.Pool` sizing + `getHealthSummary()` in `supabase-db.ts`, `GET /api/health`, `VERCEL=1` guard on `/api/collect`, `.github/workflows/ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and `docs/GIT_AND_DEPLOY_WORKFLOW.md`; cleaned `.gitignore` and pushed `main` (Production) + `develop` (Staging) (`vitest` 50/50, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors).
+58. [x] **Live Vercel Production Deployment, Vercel/Supabase MCP Setup & GitHub Rulesets (`https://findurdr.vercel.app`):** Updated `vercel` CLI to `69.2.0`, installed global `vercel-labs/agent-skills`, configured `supabase` MCP (`agy` + `.mcp.json`), upgraded Next.js to patched `15.3.9` (`CVE-2025-66478`), linked & deployed `findurdr` via Vercel MCP (`prj_ySKkkrgzcm9qpmJbOPST1m8Cpi2D`, `team_XNdDmQrmp2EYOENCGfZejvXn`), switched Vercel `SUPABASE_DATABASE_URL` to verified IPv4 Transaction Pooler (`aws-1-eu-west-1.pooler.supabase.com:6543`), verified live `/api/health` (`200`, `1,245` Kota doctors) & `/api/recommend` (`200`, Gemini `2.5-flash` live), and added import-ready GitHub rulesets (`.github/rulesets/protect-main.json`, `.github/rulesets/protect-develop.json`).
 
 ---
 
-## Remaining / Next Tasks (4)
+## Remaining / Next Tasks (3)
 
-1. [ ] **Vercel Production & Preview Deployment (via Vercel MCP / CLI):** Authenticate `vercel` MCP (`https://mcp.vercel.com`) or CLI, link `dakshxndrm/findurdr` (`main` Production + `develop` Preview), sync env vars (`SUPABASE_DATABASE_URL` pooler port `6543`, `GEMINI_API_KEY`, `GOOGLE_PLACES_API_KEY`, `NEXT_PUBLIC_FIREBASE_*`), deploy, add Vercel domain to Firebase Authorized Domains, and verify `GET /api/health` (`1,245` Kota doctors).
-2. [ ] **Deferred Manual Secrets & Pre-Launch Review (User Later):** Configure **`ADMIN_REVIEW_PASSWORD`** (protects `/admin/review` & `/api/admin/review`), **`DOCTOR_SESSION_SECRET`** (signs `/claim` portal cookies), `SMS_WEBHOOK_URL`, and optional `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` / `GOOGLE_DRIVE_FOLDER_ID` directly in Vercel Project Settings later; review `/terms`, `/privacy`, `docs/PRIVACY_NOTES.md`, IMA usage, and Google Maps Platform terms before public launch.
-3. [ ] **Future Feature Branch — Multi-City Expansion (`develop` -> `feat/*`):** After Kota is live on `main`, build `shared/cities.json`, `collector/add_city.py`, dynamic UI city switcher, and multi-city `refresh.yml` on a feature branch via PR.
-4. [ ] **Manual Verification Calls & Gold Set:** Resolve remaining `needs_call` items using `python -m collector.review_cli list --reason needs_call` and `edit`, or `collector/templates/gold_set_template.csv`.
+1. [ ] **Deferred Manual Secrets & Pre-Launch Review (User Later):** Configure **`ADMIN_REVIEW_PASSWORD`** (protects `/admin/review` & `/api/admin/review`), **`DOCTOR_SESSION_SECRET`** (signs `/claim` portal cookies), `SMS_WEBHOOK_URL`, and optional `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` / `GOOGLE_DRIVE_FOLDER_ID` directly in Vercel Project Settings later; add `findurdr.vercel.app` to Firebase Authorized Domains and import `.github/rulesets/` on GitHub; review `/terms`, `/privacy`, `docs/PRIVACY_NOTES.md`, IMA usage, and Google Maps Platform terms before public launch.
+2. [ ] **Future Feature Branch — Multi-City Expansion (`develop` -> `feat/*`):** After Kota is live on `main`, build `shared/cities.json`, `collector/add_city.py`, dynamic UI city switcher, and multi-city `refresh.yml` on a feature branch via PR.
+3. [ ] **Manual Verification Calls & Gold Set:** Resolve remaining `needs_call` items using `python -m collector.review_cli list --reason needs_call` and `edit`, or `collector/templates/gold_set_template.csv`.

@@ -172,7 +172,7 @@ CREATE TABLE IF NOT EXISTS OptOutRegistry (
     nmcRegHash TEXT UNIQUE,
     phoneHash TEXT UNIQUE,
     reason TEXT,
-    createdAt TEXT NOT NULL
+    createdAt TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS CitySearchCache (

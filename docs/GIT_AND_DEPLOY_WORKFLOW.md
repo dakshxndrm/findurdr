@@ -10,15 +10,15 @@ FindUrDr uses an enterprise two-tier branch workflow with isolated Vercel enviro
 
 ---
 
-## 1. One-Time GitHub Branch Protection Setup (`dakshxndrm/findurdr`)
+## 1. One-Time GitHub Repository Ruleset Import (`dakshxndrm/findurdr`)
 
-Open **GitHub → Settings → Branches → Add branch protection rule**:
-- **Branch name pattern:** `main`
-- Enable **Require a pull request before merging**
-- Enable **Require status checks to pass before merging** → add `nextjs-checks` and `python-checks`
-- Enable **Block force pushes** & keep direct pushes restricted
+Exportable MNC rulesets are saved in [`.github/rulesets/protect-main.json`](../.github/rulesets/protect-main.json) and [`.github/rulesets/protect-develop.json`](../.github/rulesets/protect-develop.json):
 
-*(Repeat optionally for `develop` requiring status checks before merge.)*
+1. Open **GitHub → `dakshxndrm/findurdr` → Settings → Rules → Rulesets**
+2. Click **New ruleset → Import a ruleset** and upload:
+   - [`.github/rulesets/protect-main.json`](../.github/rulesets/protect-main.json) (blocks direct pushes/force-pushes/deletion on `main`, requires PRs + resolved review threads + up-to-date branch + passing `nextjs-checks` & `python-checks` from `.github/workflows/ci.yml`)
+   - [`.github/rulesets/protect-develop.json`](../.github/rulesets/protect-develop.json) (blocks deletion/force-pushes on `develop` and requires PRs + CI status checks before merge)
+3. *(Optional when adding team reviewers later)*: bump `required_approving_review_count` from `0` to `1` inside the ruleset (`0` keeps direct pushes blocked while letting a solo maintainer merge their own PR once CI is green).
 
 ---
 
