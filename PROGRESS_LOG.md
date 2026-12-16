@@ -1,16 +1,16 @@
 # FindUrDr — Automated Project Progress Log
 
-> **Last Updated:** 2026-12-16 13:08 IST  
+> **Last Updated:** 2026-12-16 14:00 IST  
 > **Maintenance Rule:** Automatically update counts and task lists in this file after every response.
 
 ## Progress Counter
-- **Completed (`[x]`):** **55**
-- **Remaining / Next (`[ ]`):** **3**
-- **Completion:** **94.8%** (55 / 58 tracked items; SearXNG daemon stopped, Supabase candidate retrieval + Gemini LLM data verifier & grounded reranker live, `vitest` 48/48, `eslint` 0 errors, `next build` 24/24)
+- **Completed (`[x]`):** **57**
+- **Remaining / Next (`[ ]`):** **4**
+- **Completion:** **93.4%** (57 / 61 tracked items; Kota production & MNC GitHub workflow pushed to `main`/`develop`, `vitest` 50/50, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors; pending Vercel MCP auth/deploy + deferred user secrets)
 
 ---
 
-## Completed Tasks (55)
+## Completed Tasks (57)
 
 ### Plugins & Skills Setup
 1. [x] Installed Claude Code plugins (`typescript-lsp`, `pyright-lsp`, `security-guidance`, `pr-review-toolkit`, `commit-commands`) via `claude plugin install`
@@ -80,11 +80,14 @@
 53. [x] **Full Smart Clinic Enrich Completion & Hygiene Polish (`smart_clinic_enrich.py`, `website_scraper.py`, `searxng_search.py`):** Completed all 5 `clinic_enrich + geo_enrich` passes (`1,202` doctors processed -> `422` clinics matched/updated, `0` errors), cleaned `13` shared `anjaymedical.com` diagnostic numbers + `6` clinic-name artifacts + `7` review-rating address prefixes, recomputed all `1,245` scores, and verified 1-for-1 SQLite <-> Supabase PostgreSQL parity (`1,245` doctors, `461` clinics, `717` addresses, `560` Kota localities, `678` lat/lng, `265` public phones, `174` emails, `931` websites, `195` OPD schedules / `192` `OpdSlot` doctors / `1,803` slots, `92` `DoctorCapability` doctors, `512` `DoctorImage` rows, `9,785` `FieldEvidence` rows).
 54. [x] **Vitest Route Mocks & Full Verification Gates (`routes-and-security.test.ts`):** Updated `/api/doctors/search` web-fallback mocks to `@/lib/search-web-fallback` (`discoverDoctorOnlineAndSave`) + reset `pg` queues cleanly in `beforeEach`. Verified `pytest` (48/48), `pyright` (0 errors), `vitest` (46/46 across 7 files), `eslint` (0 errors), and `next build` (24/24 routes compiled).
 55. [x] **SearXNG Shutdown & LLM-Verified Supabase Doctor List (`llm-doctor-verifier.ts`, `supabase-db.ts`, `recommend/route.ts`, `search/route.ts`):** Stopped local SearXNG daemon (`task-589` & WSL2 `searx.webapp`, confirmed `127.0.0.1:8080` down); added `queryCandidateDoctorsForRecommend` (retrieving specialty hits + keyword-matched `general_medicine` profiles from Supabase without `DoctorPrivateContact`), implemented grounded `verifyAndRankDoctorsWithLlm` (Gemini `2.0-flash`, strict candidate-ID whitelist, 2-min TTL cache, superlative sanitizer, deterministic fallback), wired into `/api/recommend`, descriptive `/api/doctors/search`, `HomeDirectoryClient.tsx`, `DoctorCard.tsx`, and `search/page.tsx`. Verified `vitest` (48/48 across 8 files), `eslint` (0 errors), and `next build` (24/24 routes).
+56. [x] **Gemini `2.5-flash` 2-Stage Decision Migration (`clinical-triage.ts`, `llm-doctor-verifier.ts`, `llm_extract.py`, `google_matcher.py`):** Replaced retired `gemini-2.0-flash`/`gemini-2.5-pro` calls with verified `gemini-2.5-flash` + `gemini-3-flash-preview` fallback across Stage 1 clinical triage and Stage 2 grounded doctor-fit evaluation; fixed missing `import os` in `collector/enrich/llm_extract.py` (`pyright` 0 errors).
+57. [x] **Kota Production Vercel Prep & MNC GitHub Workflow (`dakshxndrm/findurdr`):** Added `outputFileTracingIncludes` in `next.config.ts`, `vercel.json` (`maxDuration: 45`), serverless `pg.Pool` sizing + `getHealthSummary()` in `supabase-db.ts`, `GET /api/health`, `VERCEL=1` guard on `/api/collect`, `.github/workflows/ci.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, and `docs/GIT_AND_DEPLOY_WORKFLOW.md`; cleaned `.gitignore` and pushed `main` (Production) + `develop` (Staging) (`vitest` 50/50, `eslint` 0 errors, `next build` 24/24, `pytest` 48/48, `pyright` 0 errors).
 
 ---
 
-## Remaining / Next Tasks (3)
+## Remaining / Next Tasks (4)
 
-1. [ ] **1-Command Multi-City Expansion & Free Cloud Deployment:** Implement `shared/cities.json`, `src/lib/cities.ts`, and `collector/add_city.py`, load cities dynamically in UI & `.github/workflows/refresh.yml`, and deploy on Vercel Hobby + Supabase Free (pooler port `6543`) + browser Firebase Auth.
-2. [ ] **Manual Verification Calls & Gold Set:** Resolve remaining `needs_call` items using `python -m collector.review_cli list --reason needs_call` and `edit`, or `collector/templates/gold_set_template.csv`.
-3. [ ] **Admin Password, SMS OTP, Google Drive Keys & Pre-Launch Legal Review:** Set `ADMIN_REVIEW_PASSWORD`, `SMS_WEBHOOK_URL`, `DOCTOR_SESSION_SECRET`, and optional `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` / `GOOGLE_DRIVE_FOLDER_ID`; review `/terms`, `/privacy`, `docs/PRIVACY_NOTES.md`, IMA usage, and Google Maps Platform terms before public launch.
+1. [ ] **Vercel Production & Preview Deployment (via Vercel MCP / CLI):** Authenticate `vercel` MCP (`https://mcp.vercel.com`) or CLI, link `dakshxndrm/findurdr` (`main` Production + `develop` Preview), sync env vars (`SUPABASE_DATABASE_URL` pooler port `6543`, `GEMINI_API_KEY`, `GOOGLE_PLACES_API_KEY`, `NEXT_PUBLIC_FIREBASE_*`), deploy, add Vercel domain to Firebase Authorized Domains, and verify `GET /api/health` (`1,245` Kota doctors).
+2. [ ] **Deferred Manual Secrets & Pre-Launch Review (User Later):** Configure **`ADMIN_REVIEW_PASSWORD`** (protects `/admin/review` & `/api/admin/review`), **`DOCTOR_SESSION_SECRET`** (signs `/claim` portal cookies), `SMS_WEBHOOK_URL`, and optional `GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON` / `GOOGLE_DRIVE_FOLDER_ID` directly in Vercel Project Settings later; review `/terms`, `/privacy`, `docs/PRIVACY_NOTES.md`, IMA usage, and Google Maps Platform terms before public launch.
+3. [ ] **Future Feature Branch — Multi-City Expansion (`develop` -> `feat/*`):** After Kota is live on `main`, build `shared/cities.json`, `collector/add_city.py`, dynamic UI city switcher, and multi-city `refresh.yml` on a feature branch via PR.
+4. [ ] **Manual Verification Calls & Gold Set:** Resolve remaining `needs_call` items using `python -m collector.review_cli list --reason needs_call` and `edit`, or `collector/templates/gold_set_template.csv`.

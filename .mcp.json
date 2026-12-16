@@ -2,10 +2,16 @@
   "mcpServers": {
     "searxng": {
       "command": "node",
-      "args": ["tools/mcp-searxng/dist/cli.js"],
+      "args": [
+        "tools/mcp-searxng/dist/cli.js"
+      ],
       "env": {
         "SEARXNG_URL": "http://127.0.0.1:8080"
       }
+    },
+    "supabase": {
+      "type": "http",
+      "url": "https://mcp.supabase.com/mcp?project_ref=isktgyohllybizagocai&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks"
     }
   }
 }
