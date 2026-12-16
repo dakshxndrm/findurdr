@@ -1,16 +1,20 @@
 import { NextResponse } from "next/server";
 import { issueOtpChallenge, normalizeIndianPhone, sha256Hex, verifyOtpChallenge } from "@/lib/otp";
+import { checkOtpIpRateLimit, getClientIp, parseJsonBody } from "@/lib/rate-limit";
 import { queueOptOutRequestInSupabase, recordOptOutInSupabase } from "@/lib/supabase-db";
 
 export async function POST(req: Request) {
+  const parsed = await parseJsonBody<{
+    action?: "send_otp" | "verify_opt_out" | "request_review";
+    nmcRegNo?: string;
+    phone?: string;
+    otp?: string;
+    reason?: string;
+  }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
   try {
-    const body = (await req.json()) as {
-      action?: "send_otp" | "verify_opt_out" | "request_review";
-      nmcRegNo?: string;
-      phone?: string;
-      otp?: string;
-      reason?: string;
-    };
 
     const nmc = (body.nmcRegNo || "").trim().toUpperCase();
     const phone = body.phone ? normalizeIndianPhone(body.phone) : "";
@@ -26,6 +30,12 @@ export async function POST(req: Request) {
         return NextResponse.json(
           { error: "Clinic phone number is required to send an OTP. Submit without OTP to queue for admin review." },
           { status: 400 }
+        );
+      }
+      if (!checkOtpIpRateLimit(getClientIp(req))) {
+        return NextResponse.json(
+          { error: "Too many OTP requests. Please wait a minute and try again." },
+          { status: 429 }
         );
       }
       const issued = await issueOtpChallenge({

@@ -32,8 +32,10 @@ import { POST as claimPost } from "@/app/api/claim/route";
 import { GET as searchDoctorGet } from "@/app/api/doctors/search/route";
 import { GET as liveDoctorGet } from "@/app/api/doctors/[id]/live/route";
 import { GET as healthGet } from "@/app/api/health/route";
+import { POST as doctorPortalPost } from "@/app/api/doctor-portal/appointments/route";
 import { resetGoogleLiveCacheForTests } from "@/lib/google-live";
 import { resetOtpTableCacheForTests } from "@/lib/otp";
+import { resetRateLimitersForTests } from "@/lib/rate-limit";
 
 describe("Security, Auth, Scaling & OTP Route Tests", () => {
   beforeEach(() => {
@@ -44,6 +46,7 @@ describe("Security, Auth, Scaling & OTP Route Tests", () => {
     mockDiscoverDoctor.mockReset();
     resetOtpTableCacheForTests();
     resetGoogleLiveCacheForTests();
+    resetRateLimitersForTests();
     process.env.SUPABASE_DATABASE_URL = "postgresql://postgres:pass@localhost:5432/postgres";
     process.env.ADMIN_REVIEW_PASSWORD = "super-secret-admin-pw";
     process.env.GOOGLE_PLACES_API_KEY = "AIzaTestPlacesKey";
@@ -420,5 +423,73 @@ describe("Security, Auth, Scaling & OTP Route Tests", () => {
     expect(healthJson.db).toBe("connected");
     expect(healthJson.activeCity).toBe("Kota");
     expect(healthJson.doctorCount).toBe(1245);
+  });
+
+  it("blocks doctor portal login on mismatched phone, rate-limits send_otp, and returns 400 on malformed JSON", async () => {
+    // Malformed JSON -> 400 across POST endpoints
+    const badJson = await recommendPost(
+      new Request("http://localhost/api/recommend", {
+        method: "POST",
+        body: "{bad-json",
+      })
+    );
+    expect(badJson.status).toBe(400);
+
+    // Doctor portal login with valid OTP on attacker phone, but doctor has different registered phone -> 403
+    const crypto = await import("node:crypto");
+    const challengeKey = "doctor_portal|IMA-RJ-101|+919999999999";
+    const otpHash = crypto.createHash("sha256").update(`${challengeKey}:123456`, "utf8").digest("hex");
+    mockQuery
+      .mockResolvedValueOnce({ rows: [] }) // ensureOtpTable (fresh module state or skipped)
+      .mockResolvedValueOnce({
+        rows: [{ codeHash: otpHash, attempts: 0, expiresAt: new Date(Date.now() + 60_000) }],
+      })
+      .mockResolvedValueOnce({ rows: [] }) // delete used OTP
+      .mockResolvedValueOnce({
+        rows: [
+          {
+            id: "doc_real_1",
+            fullName: "Dr. Real",
+            phone: "+919829012345",
+            personalMobile: null,
+          },
+        ],
+      });
+
+    // Ensure Otp table check doesn't mismatch mock sequence if already initialized
+    resetOtpTableCacheForTests();
+    const portalRes = await doctorPortalPost(
+      new Request("http://localhost/api/doctor-portal/appointments", {
+        method: "POST",
+        body: JSON.stringify({
+          action: "verify_login",
+          nmcRegNo: "IMA-RJ-101",
+          phone: "9999999999",
+          otp: "123456",
+        }),
+      })
+    );
+    expect(portalRes.status).toBe(403);
+
+    // Rate-limit OTP flooding (> 5 send_otp per minute per IP)
+    for (let i = 0; i < 5; i += 1) {
+      mockQuery.mockResolvedValueOnce({ rows: [] }).mockResolvedValueOnce({ rows: [] });
+      const okSend = await claimPost(
+        new Request("http://localhost/api/claim", {
+          method: "POST",
+          headers: { "x-forwarded-for": "198.51.100.7" },
+          body: JSON.stringify({ action: "send_otp", nmcRegNo: "RMC-77", phone: "9829012345" }),
+        })
+      );
+      expect(okSend.status).toBe(200);
+    }
+    const throttled = await claimPost(
+      new Request("http://localhost/api/claim", {
+        method: "POST",
+        headers: { "x-forwarded-for": "198.51.100.7" },
+        body: JSON.stringify({ action: "send_otp", nmcRegNo: "RMC-77", phone: "9829012345" }),
+      })
+    );
+    expect(throttled.status).toBe(429);
   });
 });

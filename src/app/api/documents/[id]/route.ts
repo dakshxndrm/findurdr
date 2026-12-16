@@ -5,6 +5,8 @@ import {
   getHealthDocumentWithAccess,
   updateHealthDocumentByPatient,
 } from "@/lib/appointments-db";
+import { validateHealthDocumentUpload } from "@/lib/document-storage";
+import { parseJsonBody } from "@/lib/rate-limit";
 
 export async function GET(
   req: Request,
@@ -13,8 +15,7 @@ export async function GET(
   const { id } = await context.params;
   const patient = await verifyFirebaseRequest(req);
   const url = new URL(req.url);
-  const doctorToken =
-    req.headers.get("x-doctor-token") || url.searchParams.get("doctorToken");
+  const doctorToken = req.headers.get("x-doctor-token");
   const doctor = verifyDoctorPortalToken(doctorToken);
 
   if (!patient && !doctor) {
@@ -53,7 +54,10 @@ export async function GET(
     status: 200,
     headers: {
       "Content-Type": res.mimeType || "application/octet-stream",
-      "Content-Disposition": `inline; filename="${res.fileName.replace(/"/g, "")}"`,
+      "Content-Disposition": `inline; filename="${res.fileName.replace(/["\r\n]/g, "")}"`,
+      "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "sandbox",
+      "Cache-Control": "private, no-store",
       "X-FindUrDr-Access-Role": res.role === "doctor" ? "read_only" : "read_write",
     },
   });
@@ -100,27 +104,27 @@ export async function PATCH(
       if (typeof rawNotes === "string") notes = rawNotes;
       const file = formData.get("file");
       if (file instanceof File && file.size > 0) {
-        if (file.size > 4 * 1024 * 1024) {
-          return NextResponse.json(
-            { error: "Replacement file exceeds 4 MB limit." },
-            { status: 400 }
-          );
+        const mimeType = file.type || "application/octet-stream";
+        const fileError = validateHealthDocumentUpload(mimeType, file.size);
+        if (fileError) {
+          return NextResponse.json({ error: fileError }, { status: 400 });
         }
         replacementFile = {
           fileName: file.name,
-          mimeType: file.type || "application/octet-stream",
+          mimeType,
           bytes: Buffer.from(await file.arrayBuffer()),
         };
       }
     } else {
-      const body = (await req.json()) as {
+      const parsedJson = await parseJsonBody<{
         title?: string;
         category?: string;
         notes?: string | null;
-      };
-      title = body.title;
-      category = body.category;
-      notes = body.notes;
+      }>(req);
+      if (!parsedJson.ok) return parsedJson.response;
+      title = parsedJson.data.title;
+      category = parsedJson.data.category;
+      notes = parsedJson.data.notes;
     }
 
     const updated = await updateHealthDocumentByPatient({

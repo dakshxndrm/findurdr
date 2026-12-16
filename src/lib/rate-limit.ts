@@ -1,3 +1,5 @@
+import { NextResponse } from "next/server";
+
 export function getClientIp(req: Request): string {
   const vercelIp = req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim();
   if (vercelIp) return vercelIp;
@@ -30,4 +32,40 @@ export function createIpRateLimiter(maxPerWindow = 5, windowMs = 60_000) {
       ipMap.clear();
     },
   };
+}
+
+const feedbackLimiter = createIpRateLimiter(5, 60_000);
+const otpLimiter = createIpRateLimiter(5, 60_000);
+
+export function checkFeedbackIpRateLimit(ip: string): boolean {
+  return feedbackLimiter.check(ip);
+}
+
+export function checkOtpIpRateLimit(ip: string): boolean {
+  return otpLimiter.check(ip);
+}
+
+export function resetRateLimitersForTests(): void {
+  feedbackLimiter.reset();
+  otpLimiter.reset();
+}
+
+export async function parseJsonBody<T>(
+  req: Request
+): Promise<{ ok: true; data: T } | { ok: false; response: NextResponse }> {
+  try {
+    const data = (await req.json()) as T;
+    if (!data || typeof data !== "object") {
+      return {
+        ok: false,
+        response: NextResponse.json({ error: "Invalid JSON body." }, { status: 400 }),
+      };
+    }
+    return { ok: true, data };
+  } catch {
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Invalid JSON body." }, { status: 400 }),
+    };
+  }
 }

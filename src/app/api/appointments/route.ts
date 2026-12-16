@@ -5,6 +5,7 @@ import {
   listPatientAppointments,
 } from "@/lib/appointments-db";
 import { isGoogleDriveConfigured } from "@/lib/document-storage";
+import { parseJsonBody } from "@/lib/rate-limit";
 
 export async function GET(req: Request) {
   const patient = await verifyFirebaseRequest(req);
@@ -36,15 +37,18 @@ export async function POST(req: Request) {
     );
   }
 
+  const parsed = await parseJsonBody<{
+    doctorId?: string;
+    visitDate?: string;
+    visitSlot?: string;
+    patientName?: string;
+    patientPhone?: string;
+    reason?: string;
+  }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
   try {
-    const body = (await req.json()) as {
-      doctorId?: string;
-      visitDate?: string;
-      visitSlot?: string;
-      patientName?: string;
-      patientPhone?: string;
-      reason?: string;
-    };
 
     const doctorId = (body.doctorId ?? "").trim();
     const visitDate = (body.visitDate ?? "").trim();

@@ -1,7 +1,6 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { checkFeedbackIpRateLimit } from "@/lib/feedback-rate-limit";
-import { getClientIp } from "@/lib/rate-limit";
+import { checkFeedbackIpRateLimit, getClientIp, parseJsonBody } from "@/lib/rate-limit";
 import { submitPatientFeedbackInSupabase } from "@/lib/supabase-db";
 import { TAXONOMY } from "@/lib/taxonomy";
 
@@ -21,16 +20,19 @@ const PII_PHONE_RE = /(?:\+?\d[\s-]?){8,14}/;
 const PII_EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
 export async function POST(req: Request) {
+  const parsed = await parseJsonBody<{
+    doctorId?: string;
+    conditionTags?: unknown;
+    rating?: unknown;
+    careSignals?: unknown;
+    comment?: unknown;
+    website?: string; // honeypot
+    deviceToken?: string;
+  }>(req);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
+
   try {
-    const body = (await req.json()) as {
-      doctorId?: string;
-      conditionTags?: unknown;
-      rating?: unknown;
-      careSignals?: unknown;
-      comment?: unknown;
-      website?: string; // honeypot
-      deviceToken?: string;
-    };
 
     // Honeypot check: silently pretend success without writing
     if (typeof body.website === "string" && body.website.trim().length > 0) {

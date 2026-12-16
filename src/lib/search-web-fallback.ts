@@ -3,8 +3,9 @@ import { getPool } from "./supabase-db";
 import { resolveSpecialtyKey } from "./taxonomy";
 
 const NOMINATIM_URL = "https://nominatim.openstreetmap.org/search";
-const PLACES_TEXT_SEARCH_URL = "https://places.googleapis.com/v1/places:searchText";
-const EST_TEXT_SEARCH_COST_USD = 0.032;
+
+const CLINIC_OR_HOSPITAL_RE =
+  /\b(hospital|nursing\s*home|polyclinic|diagnostic|diagnostics|pathology|laboratory|lab|medical\s*(center|centre|store|agency|hall)|pharmacy|chemist|medicos|dental\s*care|eye\s*care|clinic|foundation|trust|institute)\b/i;
 
 interface DiscoveredDoctorRow {
   fullName: string;
@@ -92,14 +93,19 @@ async function fetchOsmDoctors(query: string, city: string): Promise<DiscoveredD
     for (const item of items) {
       const cls = String(item.class || "").toLowerCase();
       const itype = String(item.type || "").toLowerCase();
-      if (cls !== "amenity" && cls !== "healthcare" && !["doctors", "clinic", "hospital", "dentist"].includes(itype)) {
+      if (cls !== "amenity" && cls !== "healthcare" && !["doctors", "dentist"].includes(itype)) {
+        continue;
+      }
+      if (["clinic", "hospital"].includes(itype)) {
         continue;
       }
       const osmIdVal = item.osm_id;
       if (!osmIdVal) continue;
       const osmId = `${String(item.osm_type || "node")}/${String(osmIdVal)}`;
       const name = String(item.name || String(item.display_name || "").split(",")[0] || "").trim();
-      if (!name) continue;
+      if (!name || (CLINIC_OR_HOSPITAL_RE.test(name) && !/^\s*dr\.?\s+/i.test(name))) {
+        continue;
+      }
 
       const extratags = (item.extratags as Record<string, string> | undefined) ?? {};
       const addrObj = (item.address as Record<string, string> | undefined) ?? {};
@@ -137,123 +143,12 @@ async function fetchOsmDoctors(query: string, city: string): Promise<DiscoveredD
   }
 }
 
-async function canUseGoogleSearchQuota(): Promise<boolean> {
-  const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
-  if (!apiKey) return false;
-  const dailyCap = Number(process.env.GOOGLE_DAILY_REQUEST_CAP || "200") || 200;
-  const monthlyBudget = Number(process.env.GOOGLE_MONTHLY_BUDGET_USD || "20") || 20;
-
-  try {
-    const pool = getPool();
-    const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
-    const monthPrefix = `${now.toISOString().slice(0, 7)}%`;
-    const [dayRes, monthRes] = await Promise.all([
-      pool.query<{ calls: number }>(
-        `SELECT calls FROM "ApiUsage" WHERE date = $1 AND api = 'google_places_search'`,
-        [todayStr]
-      ),
-      pool.query<{ total: number }>(
-        `SELECT COALESCE(SUM("estCostUsd"), 0) AS total FROM "ApiUsage" WHERE date LIKE $1 AND api LIKE 'google_places%'`,
-        [monthPrefix]
-      ),
-    ]);
-    if (Number(dayRes.rows[0]?.calls ?? 0) >= dailyCap) return false;
-    if (Number(monthRes.rows[0]?.total ?? 0) + EST_TEXT_SEARCH_COST_USD > monthlyBudget) return false;
-
-    await pool.query(
-      `INSERT INTO "ApiUsage" (date, api, calls, "estCostUsd")
-       VALUES ($1, 'google_places_search', 1, $2)
-       ON CONFLICT (date, api) DO UPDATE SET
-         calls = "ApiUsage".calls + 1,
-         "estCostUsd" = "ApiUsage"."estCostUsd" + EXCLUDED."estCostUsd"`,
-      [todayStr, EST_TEXT_SEARCH_COST_USD]
-    );
-    return true;
-  } catch {
-    return true;
-  }
-}
-
-async function fetchGooglePlaceSearchStubs(query: string, city: string): Promise<DiscoveredDoctorRow[]> {
-  const apiKey = process.env.GOOGLE_PLACES_API_KEY?.trim();
-  if (!apiKey) return [];
-  if (!(await canUseGoogleSearchQuota())) return [];
-
-  const cityClean = city.split(",")[0].trim() || "Kota";
-  try {
-    const resp = await fetch(PLACES_TEXT_SEARCH_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Goog-Api-Key": apiKey,
-        // v2 Compliance: request only place ID, displayName, and category types (no PII/reviews stored)
-        "X-Goog-FieldMask": "places.id,places.displayName,places.primaryTypeDisplayName,places.types",
-      },
-      body: JSON.stringify({
-        textQuery: `${query.trim()} doctor in ${city}`,
-        maxResultCount: 5,
-        languageCode: "en",
-      }),
-      signal: AbortSignal.timeout(4500),
-    });
-    if (!resp.ok) return [];
-    const data = (await resp.json()) as {
-      places?: Array<{
-        id?: string;
-        displayName?: { text?: string };
-        primaryTypeDisplayName?: { text?: string };
-        types?: string[];
-      }>;
-    };
-
-    const out: DiscoveredDoctorRow[] = [];
-    for (const p of data.places ?? []) {
-      const name = (p.displayName?.text || "").trim();
-      const placeId = (p.id || "").trim();
-      if (!name || !placeId) continue;
-      const spec = inferSpecialtyFromText(
-        `${name} ${p.primaryTypeDisplayName?.text || ""} ${(p.types || []).join(" ")}`
-      );
-      out.push({
-        fullName: name,
-        normalizedName: normalizeName(name),
-        city: cityClean,
-        locality: null,
-        address: null,
-        lat: null,
-        lng: null,
-        phone: null,
-        websiteUrl: null,
-        googlePlaceId: placeId,
-        osmId: null,
-        verificationStatus: "GOOGLE_ONLY",
-        primarySpecialty: spec.key,
-        specialtyConfidence: spec.confidence,
-        openingHoursJson: "{}",
-        dataSourcesJson: "[]",
-      });
-    }
-    return out;
-  } catch {
-    return [];
-  }
-}
-
 export async function discoverDoctorOnlineAndSave(
   query: string,
   city: string
 ): Promise<{ ok: boolean; sourcesUsed: string[]; savedCount: number }> {
-  const [osmRows, googleRows] = await Promise.all([
-    fetchOsmDoctors(query, city),
-    fetchGooglePlaceSearchStubs(query, city),
-  ]);
-
-  const sourcesUsed: string[] = [];
-  if (osmRows.length > 0) sourcesUsed.push("openstreetmap");
-  if (googleRows.length > 0) sourcesUsed.push("google_places");
-
-  const combined = [...osmRows, ...googleRows];
+  const combined = await fetchOsmDoctors(query, city);
+  const sourcesUsed = combined.length > 0 ? ["openstreetmap"] : [];
   if (combined.length === 0) {
     return { ok: true, sourcesUsed, savedCount: 0 };
   }

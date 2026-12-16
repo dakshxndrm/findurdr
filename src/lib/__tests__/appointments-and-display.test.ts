@@ -8,8 +8,10 @@ import {
 import { GET as getAppointments, POST as createAppointment } from "@/app/api/appointments/route";
 import {
   DELETE as deleteDocument,
+  GET as getDocument,
   PATCH as patchDocument,
 } from "@/app/api/documents/[id]/route";
+import { validateHealthDocumentUpload } from "@/lib/document-storage";
 
 describe("Doctor dynamic address, Google Maps link, and fee display", () => {
   it("strips marketing blurbs from scraped addresses and builds a working Google Maps link", () => {
@@ -118,5 +120,43 @@ describe("Appointment and Health Document RBAC", () => {
     );
     expect(deleteRes.status).toBe(403);
     vi.unstubAllEnvs();
+  });
+
+  it("refuses doctorToken query parameters, blocks unsafe MIME types, and fails closed without prod session secret", async () => {
+    const doctorToken = signDoctorPortalToken({
+      doctorId: "doc-kota-1",
+      nmcRegNo: "RMC-28194",
+      fullName: "Dr. Rajesh Sharma",
+    });
+
+    // Query parameter token must not authenticate GET /api/documents/[id]
+    const queryAuthRes = await getDocument(
+      new Request(`http://localhost/api/documents/doc-sample-1?doctorToken=${encodeURIComponent(doctorToken)}`),
+      { params: Promise.resolve({ id: "doc-sample-1" }) }
+    );
+    expect(queryAuthRes.status).toBe(401);
+
+    // Unsafe SVG/HTML MIME rejected in shared upload validator (used by POST & PATCH)
+    expect(validateHealthDocumentUpload("text/html", 512)).toMatch(/Supported formats/i);
+    expect(validateHealthDocumentUpload("image/svg+xml", 512)).toMatch(/Supported formats/i);
+    expect(validateHealthDocumentUpload("application/pdf", 512)).toBeNull();
+
+    // Production without DOCTOR_SESSION_SECRET / ADMIN_REVIEW_PASSWORD refuses hardcoded fallback
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DOCTOR_SESSION_SECRET", "");
+    vi.stubEnv("ADMIN_REVIEW_PASSWORD", "");
+    vi.stubEnv("SUPABASE_DATABASE_URL", "postgresql://postgres:pass@localhost:5432/postgres");
+    try {
+      expect(() =>
+        signDoctorPortalToken({
+          doctorId: "doc-kota-1",
+          nmcRegNo: "RMC-28194",
+          fullName: "Dr. Rajesh Sharma",
+        })
+      ).toThrow(/DOCTOR_SESSION_SECRET/);
+      expect(verifyDoctorPortalToken(doctorToken)).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
